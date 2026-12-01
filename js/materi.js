@@ -83,6 +83,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  const completeButton = document.getElementById('completeLesson');
+  if (completeButton) {
+    const key = 'educonnectLearned';
+    const read = () => {
+      try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
+    };
+    const render = (done) => {
+      completeButton.classList.toggle('saved', done);
+      completeButton.setAttribute('aria-pressed', String(done));
+      completeButton.querySelector('span').textContent = done ? 'Materi Selesai' : 'Tandai Selesai';
+    };
+    const { id, subject, level } = completeButton.dataset;
+    render(read().some((item) => item.id === id));
+
+    completeButton.addEventListener('click', () => {
+      let list = read();
+      const done = !list.some((item) => item.id === id);
+      list = list.filter((item) => item.id !== id);
+      if (done) {
+        list.unshift({ id, subject, level, title: document.querySelector('.detail-title').textContent.trim(), time: Date.now() });
+      }
+      localStorage.setItem(key, JSON.stringify(list));
+      render(done);
+    });
+  }
+
   const saveButton = document.getElementById('saveLesson');
   if (saveButton) {
     saveButton.addEventListener('click', () => {

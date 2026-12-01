@@ -87,6 +87,10 @@
             <button class="profile-tab" type="button" data-tab="saved">
                 Tersimpan
             </button>
+
+            <button class="profile-tab" type="button" data-tab="journey">
+                Perjalanan Belajar
+            </button>
         </div>
 
        
@@ -130,6 +134,38 @@
             </article>
         </div>
 
+        <div class="profile-tab-content" id="journey">
+            <section class="journey-block">
+                <div class="journey-head">
+                    <h3 class="journey-title">Target Mingguan</h3>
+                    <label class="journey-target" for="weeklyTarget">
+                        Target
+                        <input type="number" id="weeklyTarget" class="form-control form-control-sm" min="1" max="50" value="3">
+                        aktivitas
+                    </label>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Progress target mingguan" aria-valuemin="0" aria-valuemax="100" id="weeklyBar">
+                    <div class="progress-bar"></div>
+                </div>
+                <p class="journey-note" id="weeklyText"></p>
+            </section>
+
+            <section class="journey-block">
+                <h3 class="journey-title">Progress per Mata Pelajaran</h3>
+                <div id="subjectProgress"></div>
+            </section>
+
+            <section class="journey-block">
+                <h3 class="journey-title">Materi yang Sudah Dipelajari</h3>
+                <div id="learnedList"></div>
+            </section>
+
+            <section class="journey-block">
+                <h3 class="journey-title">Riwayat Pertanyaan dan Jawaban</h3>
+                <div id="historyList"></div>
+            </section>
+        </div>
+
       </section>
           </div>
         </div>
@@ -137,6 +173,7 @@
     </main>
   </div>
   <script src="../js/profile.js"></script>
+  <script src="../js/journey.js"></script>
 </body>
 </html>
 

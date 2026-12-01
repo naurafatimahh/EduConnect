@@ -195,6 +195,8 @@ function initFormJawaban() {
 
     textarea.classList.remove('is-invalid');
 
+    saveAnswer(isiJawaban);
+
     const newAnswerCard = document.createElement('div');
     newAnswerCard.className = 'card-jawaban mb-3 border-primary-subtle';
     newAnswerCard.style.animation = 'fadeIn 0.4s ease';
@@ -256,6 +258,21 @@ function initFormJawaban() {
       textarea.classList.remove('is-invalid');
     }
   });
+}
+
+
+// Riwayat jawaban untuk tab Perjalanan Belajar di profil; jawabannya sendiri belum dimuat ulang di halaman ini
+function saveAnswer(text) {
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem('educonnectAnswers') || '[]'); } catch (e) {}
+  list.unshift({
+    questionId: new URLSearchParams(location.search).get('id') || 'contoh',
+    title: document.getElementById('dqTitle').textContent.trim(),
+    subject: document.getElementById('dqSubject').textContent.trim(),
+    text: text,
+    time: Date.now()
+  });
+  localStorage.setItem('educonnectAnswers', JSON.stringify(list));
 }
 
 
