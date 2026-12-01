@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajukan Pertanyaan - EduConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/components/common.css">
+  <link rel="stylesheet" href="../css/pages/edit-profile.css">
+  <link rel="stylesheet" href="../css/pages/ajukan.css">
+</head>
+<body>
+  <header class="topbar sticky-top">
+    <div class="topbar-inner d-flex align-items-center justify-content-between px-4">
+      <a href="../index.html" class="d-flex align-items-center gap-2 text-decoration-none logo-link">
+        <div class="logo-box"><i class="bi bi-mortarboard-fill text-white"></i></div>
+        <span class="logo-text">EduConnect</span>
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <a href="#" class="nav-icon-btn" title="Notifikasi" aria-label="Notifikasi"><i class="bi bi-bell"></i></a>
+        <a href="profile.html" class="profile-circle" title="Profil Saya" aria-label="Profil Saya"><i class="bi bi-person"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-body">
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <ul class="nav flex-column gap-2">
+          <li class="nav-item"><a class="nav-link menu-item" href="../index.html"><i class="bi bi-house-door"></i><span>Beranda</span></a></li>
+          <li class="nav-item"><a class="nav-link menu-item" href="materi.html"><i class="bi bi-book"></i><span>Materi &amp; Pertanyaan</span></a></li>
+          <li class="nav-item"><a class="nav-link menu-item active" href="forum.html"><i class="bi bi-chat-left-text-fill"></i><span>Forum</span></a></li>
+          <li class="nav-item"><a class="nav-link menu-item" href="profile.html"><i class="bi bi-person"></i><span>Profil</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="content-container">
+        <a href="forum.html" class="ask-back"><i class="bi bi-arrow-left"></i> Kembali</a>
+        <h1 class="ask-title">Apa yang sedang kamu pikirkan?</h1>
+        <p class="ask-sub">Tanyakan yang belum kamu pahami!</p>
+
+        <section class="ask-card">
+          <form class="ask-form" id="askForm" novalidate>
+            <div class="ask-field">
+              <label for="askTitle">Judul Pertanyaan</label>
+              <input type="text" id="askTitle" class="form-control" maxlength="120" required>
+              <div class="invalid-feedback">Judul minimal 10 karakter.</div>
+            </div>
+            <div class="ask-field">
+              <label for="askBody">Deskripsi</label>
+              <textarea id="askBody" class="form-control" rows="4" required></textarea>
+              <div class="invalid-feedback">Deskripsi minimal 20 karakter.</div>
+            </div>
+
+            <div class="ask-pills">
+              <div class="ask-pill-wrap">
+                <div class="ask-pill">
+                  <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                  <select id="askLevel" class="form-select" aria-label="Tingkat sekolah" required>
+                    <option value="">Pilih Jenjang</option>
+                    <option>SMP</option>
+                    <option>SMA/SMK</option>
+                  </select>
+                </div>
+                <div class="invalid-feedback">Pilih tingkat sekolah.</div>
+              </div>
+              <div class="ask-pill-wrap">
+                <div class="ask-pill">
+                  <i class="bi bi-book" aria-hidden="true"></i>
+                  <select id="askSubject" class="form-select" aria-label="Mata pelajaran" required disabled>
+                    <option value="">Pilih Mata Pelajaran</option>
+                  </select>
+                </div>
+                <div class="invalid-feedback">Pilih mata pelajaran.</div>
+              </div>
+            </div>
+
+            <button type="submit" class="ask-post">Post</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="profile-toast" id="askToast" role="status" aria-live="polite">
+    <i class="bi bi-check-circle-fill"></i><span>Pertanyaan terkirim dan disimpan di browser ini.</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/ajukan-pertanyaan.js"></script>
+</body>
+</html>

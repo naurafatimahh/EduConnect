@@ -23,17 +23,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
 
-  const tombolFab = document.querySelector('.tombol-tanya-fab');
-
-  if (tombolFab) {
-    tombolFab.addEventListener('click', function (e) {
-      e.preventDefault();
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    });
-  }
 });
 
 const profileKey = 'educonnectFigmaProfile';

@@ -104,8 +104,8 @@
           <nav aria-label="breadcrumb">
             <ol class="breadcrumb breadcrumb-custom mb-0">
               <li class="breadcrumb-item"><a href="../index.html">Beranda</a></li>
-              <li class="breadcrumb-item"><a href="#">SMA/SMK</a></li>
-              <li class="breadcrumb-item"><a href="#">Matematika</a></li>
+              <li class="breadcrumb-item"><a id="dqCrumbLevel" href="#">SMA/SMK</a></li>
+              <li class="breadcrumb-item"><a id="dqCrumbSubject" href="#">Matematika</a></li>
               <li class="breadcrumb-item active" aria-current="page">Detail Pertanyaan</li>
             </ol>
           </nav>
@@ -128,39 +128,39 @@
               
               <div class="d-flex align-items-start justify-content-between flex-wrap gap-2 mb-3">
                 <div class="d-flex align-items-center gap-3">
-                  <div class="detail-user-avatar">
+                  <div class="detail-user-avatar" id="dqAvatar">
                     AD
                   </div>
                   <div>
                     <div class="d-flex align-items-center gap-2">
-                      <h6 class="fw-bold mb-0 text-dark">Ahmad Dani</h6>
+                      <h6 class="fw-bold mb-0 text-dark" id="dqAuthor">Ahmad Dani</h6>
                       <span class="badge bg-secondary-subtle text-secondary small py-0 px-2">Penanya</span>
                     </div>
                     <div class="d-flex align-items-center gap-2 small text-muted">
-                      <span>Siswa SMA Kelas 11</span>
+                      <span id="dqLevel">Siswa SMA Kelas 11</span>
                       <span>•</span>
-                      <span>2 jam yang lalu</span>
+                      <span id="dqTime">2 jam yang lalu</span>
                     </div>
                   </div>
                 </div>
 
                 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                  <span class="badge-mapel">Matematika</span>
-                  <span class="badge-jenjang">SMA/SMK</span>
-                  <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small fw-semibold">
+                  <span class="badge-mapel" id="dqSubject">Matematika</span>
+                  <span class="badge-jenjang" id="dqLevelBadge">SMA/SMK</span>
+                  <span id="dqAnswered" class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small fw-semibold">
                     <i class="bi bi-check-circle-fill me-1"></i>Terjawab
                   </span>
                 </div>
               </div>
 
               
-              <h1 class="pertanyaan-title">
+              <h1 class="pertanyaan-title" id="dqTitle">
                 Bagaimana cara menyelesaikan persamaan kuadrat dengan rumus abc?
               </h1>
 
               
-              <div class="pertanyaan-body">
+              <div class="pertanyaan-body" id="dqBody">
                 <p>
                   Halo teman-teman dan tutor di EduConnect, saya sedang mempelajari bab <strong>Persamaan dan Fungsi Kuadrat</strong> di kelas 11 SMA. Saya masih sering ragu saat menentukan nilai diskriminan dan memasukkannya ke dalam rumus abc kuadratik.
                 </p>
@@ -202,7 +202,7 @@
                   <span>Bagikan</span>
                 </button>
 
-                <div class="ms-auto text-muted small d-flex align-items-center gap-1">
+                <div class="ms-auto text-muted small d-flex align-items-center gap-1" id="dqViews">
                   <i class="bi bi-eye"></i>
                   <span>Dilihat 156 kali</span>
                 </div>

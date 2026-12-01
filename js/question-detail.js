@@ -2,6 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  initSavedQuestion();
   initLikePertanyaan();
   initBookmarkPertanyaan();
   initSharePertanyaan();
@@ -10,6 +11,44 @@ document.addEventListener('DOMContentLoaded', () => {
   initEditorToolbar();
   initFilterJawaban();
 });
+
+
+// Dengan ?id=<waktu>, isi halaman diganti pertanyaan buatan pengguna dari localStorage (data contoh dibuang)
+function initSavedQuestion() {
+  const id = new URLSearchParams(location.search).get('id');
+  if (!id) return;
+
+  let q;
+  try {
+    q = JSON.parse(localStorage.getItem('educonnectQuestions') || '[]').find(x => String(x.time) === id);
+  } catch (e) {}
+  if (!q) {
+    showToast('Pertanyaan tidak ditemukan di browser ini.', 'bi-exclamation-triangle-fill text-warning');
+    return;
+  }
+
+  const $ = (name) => document.getElementById(name);
+  document.title = q.title + ' - EduConnect';
+  $('dqCrumbLevel').textContent = q.level;
+  $('dqCrumbSubject').textContent = q.subject;
+  $('dqAvatar').textContent = q.author.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  $('dqAuthor').textContent = q.author;
+  $('dqLevel').textContent = 'Siswa ' + q.level.split('/')[0];
+  $('dqTime').textContent = new Date(q.time).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+  $('dqSubject').textContent = q.subject;
+  $('dqLevelBadge').textContent = q.level;
+  $('dqTitle').textContent = q.title;
+  $('dqBody').replaceChildren(...q.body.split('\n').filter(p => p.trim()).map(p => {
+    const el = document.createElement('p');
+    el.textContent = p;
+    return el;
+  }));
+  $('dqAnswered').remove();
+  $('dqViews').remove();
+  document.querySelector('.like-count').textContent = '0';
+  $('daftarJawaban').replaceChildren();
+  $('totalJawabanCount').textContent = '0';
+}
 
 
 function showToast(message, iconClass = 'bi-check-circle-fill text-success') {
@@ -35,7 +74,7 @@ function initLikePertanyaan() {
   if (!btnLike) return;
 
   let liked = false;
-  let count = 18;
+  let count = parseInt(btnLike.querySelector('.like-count').textContent, 10);
 
   btnLike.addEventListener('click', (e) => {
     e.preventDefault();
