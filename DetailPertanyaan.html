@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduConnect - Detail Pertanyaan</title>
+
+  <!-- Google Fonts (Poppins & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= TOPBAR ================= -->
+  <header class="topbar sticky-top">
+    <div class="topbar-inner d-flex align-items-center justify-content-between px-4">
+      
+      <!-- Logo EduConnect -->
+      <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none logo-link" aria-label="EduConnect, kembali ke Beranda">
+        <div class="logo-box">
+          <i class="bi bi-mortarboard-fill text-white"></i>
+        </div>
+        <span class="logo-text">EduConnect</span>
+      </a>
+
+      <!-- User Action Icons (Notifikasi & Profil) -->
+      <div class="d-flex align-items-center gap-3">
+        <a href="#" class="nav-icon-btn position-relative" title="Notifikasi" aria-label="Notifikasi">
+          <i class="bi bi-bell"></i>
+          <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
+            <span class="visually-hidden">Notifikasi baru</span>
+          </span>
+        </a>
+
+        <div class="dropdown">
+          <a href="profile.html" class="profile-circle dropdown-toggle text-decoration-none" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Akun Pengguna">
+            <i class="bi bi-person"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 py-2" aria-labelledby="profileDropdown">
+            <li><h6 class="dropdown-header text-muted">Akun EduConnect</h6></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-2 py-2" href="login.html"><i class="bi bi-box-arrow-in-right text-primary"></i> Masuk</a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-2 py-2" href="signup.html"><i class="bi bi-person-plus text-primary"></i> Daftar Akun</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= DASHBOARD BODY ================= -->
+  <div class="dashboard-body">
+
+    <!-- ================= SIDEBAR NAV ================= -->
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <ul class="nav flex-column gap-2">
+          
+          <li class="nav-item">
+            <a class="nav-link menu-item" href="index.html">
+              <i class="bi bi-house-door"></i>
+              <span>Beranda</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link menu-item" href="materi.html">
+              <i class="bi bi-book"></i>
+              <span>Materi & Pertanyaan</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link menu-item active" href="forum.html">
+              <i class="bi bi-chat-left-text-fill"></i>
+              <span>Forum</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link menu-item" href="profile.html">
+              <i class="bi bi-person"></i>
+              <span>Profil</span>
+            </a>
+          </li>
+
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+      <div class="content-container" style="max-width: 900px;">
+
+        <!-- 1. Tombol Kembali ke Daftar (Sesuai Wireframe) -->
+        <div class="mb-4">
+          <a href="forum.html" class="btn btn-back-wireframe">
+            <i class="bi bi-arrow-left"></i>
+            <span>Kembali ke daftar</span>
+          </a>
+        </div>
+
+        <!-- 2. KARTU DETAIL PERTANYAAN (Layout Sesuai Wireframe) -->
+        <article class="card-pertanyaan-wireframe mb-4">
+          
+          <!-- Judul Pertanyaan -->
+          <h2 class="fw-bold text-dark mb-3 fs-4">
+            Bagaimana cara menghitung luas segitiga?
+          </h2>
+
+          <!-- Badges Kategori & Jenjang -->
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="badge-tag-wireframe badge-tag-mapel">
+              <i class="bi bi-book"></i>
+              <span>Matematika</span>
+            </span>
+            <span class="badge-tag-wireframe badge-tag-jenjang">
+              <i class="bi bi-mortarboard"></i>
+              <span>SMA</span>
+            </span>
+          </div>
+
+          <!-- Divider Horizontal -->
+          <hr class="wireframe-divider">
+
+          <!-- Row User Info & Deskripsi Pertanyaan -->
+          <div class="d-flex flex-column flex-md-row align-items-start gap-4">
+            
+            <!-- User Info (Kiri) -->
+            <div class="user-info-wireframe d-flex align-items-center gap-3">
+              <div class="wireframe-avatar">
+                <i class="bi bi-person-fill"></i>
+              </div>
+              <div>
+                <div class="user-name-wireframe">Siti0709</div>
+                <div class="user-role-wireframe">Siswa SMA</div>
+              </div>
+            </div>
+
+            <!-- Isi Deskripsi Pertanyaan (Kanan) -->
+            <div class="flex-grow-1">
+              <p class="question-desc-wireframe">
+                Mohon penjelasan bagaimana cara menghitung luas segitiga dengan rumus yang benar dan contoh soalnya ya. Terimakasih!
+              </p>
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- 3. SECTION JAWABAN (Layout Sesuai Wireframe) -->
+        <section class="card-jawaban-outer-wireframe mb-3">
+          
+          <!-- Header Jawaban -->
+          <div class="d-flex align-items-center gap-2 mb-3 fw-bold fs-5 text-dark">
+            <i class="bi bi-chat-left-text text-primary"></i>
+            <span id="labelTotalJawaban">Jawaban (2)</span>
+          </div>
+
+          <div id="containerListJawaban">
+
+            <!-- KARTU JAWABAN TERBAIK (Inner Card) -->
+            <div class="card-jawaban-inner-wireframe">
+              
+              <!-- Badge Jawaban Terbaik -->
+              <div class="mb-3">
+                <span class="badge-jawaban-terbaik-wireframe">
+                  <i class="bi bi-trophy text-warning"></i>
+                  <span>Jawaban Terbaik</span>
+                </span>
+              </div>
+
+              <!-- Row User Info & Isi Jawaban -->
+              <div class="d-flex flex-column flex-md-row align-items-start gap-4">
+                
+                <!-- User Info Penjawab (Kiri) -->
+                <div class="user-info-wireframe d-flex align-items-center gap-3">
+                  <div class="wireframe-avatar wireframe-avatar-answer">
+                    <i class="bi bi-person-fill"></i>
+                  </div>
+                  <div>
+                    <div class="user-name-wireframe">Iwan123</div>
+                    <div class="user-role-wireframe">Siswa SMA</div>
+                  </div>
+                </div>
+
+                <!-- Isi Jawaban (Kanan) -->
+                <div class="flex-grow-1">
+                  <p class="question-desc-wireframe mb-2">
+                    Halo Siti! Untuk menghitung luas segitiga, rumus dasarnya adalah:
+                  </p>
+                  <div class="p-2 px-3 rounded-2 bg-light border mb-2 d-inline-block fw-semibold text-primary">
+                    L = ½ × alas × tinggi &nbsp;(L = ½ × a × t)
+                  </div>
+                  <p class="small text-muted mb-2">
+                    <strong>Contoh Soal:</strong><br>
+                    Jika sebuah segitiga memiliki alas = <strong>8 cm</strong> dan tinggi = <strong>6 cm</strong>, maka:<br>
+                    <strong>L = ½ × 8 × 6 = 24 cm²</strong>.
+                  </p>
+                  <p class="small text-muted mb-0">
+                    Pastikan satuan panjang alas dan tingginya sudah sama ya. Semoga membantu!
+                  </p>
+                </div>
+
+              </div>
+
+              <!-- Link Jawaban lainnya.. (Kanan Bawah) -->
+              <div class="text-end mt-2">
+                <a href="javascript:void(0)" class="link-jawaban-lainnya" id="btnToggleJawabanLain">
+                  Jawaban lainnya..
+                </a>
+              </div>
+
+            </div>
+
+            <!-- JAWABAN KEDUA (Bisa Dilihat / Diperluas) -->
+            <div class="card-jawaban-inner-wireframe mt-3 d-none" id="jawabanKedua">
+              <div class="d-flex flex-column flex-md-row align-items-start gap-4">
+                <div class="user-info-wireframe d-flex align-items-center gap-3">
+                  <div class="wireframe-avatar wireframe-avatar-answer">
+                    <i class="bi bi-person-fill"></i>
+                  </div>
+                  <div>
+                    <div class="user-name-wireframe">Rian_Math</div>
+                    <div class="user-role-wireframe">Siswa SMA</div>
+                  </div>
+                </div>
+                <div class="flex-grow-1">
+                  <p class="question-desc-wireframe mb-2">
+                    Tambahan sedikit: Kalau segitiganya siku-siku, alas dan tinggi adalah kedua sisi yang saling tegak lurus membentuk 90°. Kalau segitiga sembarang dan hanya diketahui panjang ketiga sisinya (a, b, c), bisa gunakan rumus Heron: <code>L = √(s(s-a)(s-b)(s-c))</code> dengan <code>s = (a+b+c)/2</code>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- 4. BAR TULIS JAWABAN ANDA (Sesuai Wireframe di Bawah Jawaban) -->
+        <form id="formJawabanWireframe" class="bar-input-jawaban-wireframe">
+          <input 
+            type="text" 
+            id="inputJawabanWireframe" 
+            class="form-control border-0 shadow-none input-wireframe" 
+            placeholder="Tulis Jawaban Anda..." 
+            autocomplete="off"
+            required
+          >
+          <button type="submit" class="btn btn-kirim-wireframe" id="btnKirimWireframe">
+            Kirim
+          </button>
+        </form>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Floating Action Button (Ajukan Pertanyaan Baru) -->
+  <a href="forum.html" class="tombol-tanya-fab" title="Tanya Sekarang">
+    <i class="bi bi-pencil-fill"></i>
+  </a>
+
+  <!-- Toast Notifikasi Interaktif -->
+  <div id="eduToast" class="toast-notif" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script Interaksi Halaman -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('formJawabanWireframe');
+      const input = document.getElementById('inputJawabanWireframe');
+      const containerList = document.getElementById('containerListJawaban');
+      const labelTotal = document.getElementById('labelTotalJawaban');
+      const btnToggle = document.getElementById('btnToggleJawabanLain');
+      const jawabanKedua = document.getElementById('jawabanKedua');
+
+      let totalJawaban = 2;
+
+      // Toast Helper
+      function showToast(message, iconClass = 'bi-check-circle-fill text-success') {
+        let toast = document.getElementById('eduToast');
+        if (!toast) return;
+        toast.innerHTML = `<i class="bi ${iconClass}"></i> <span>${message}</span>`;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+      }
+
+      // Toggle Jawaban Lainnya
+      if (btnToggle && jawabanKedua) {
+        btnToggle.addEventListener('click', () => {
+          const isHidden = jawabanKedua.classList.contains('d-none');
+          if (isHidden) {
+            jawabanKedua.classList.remove('d-none');
+            jawabanKedua.style.animation = 'fadeIn 0.3s ease';
+            btnToggle.textContent = 'Sembunyikan jawaban lainnya';
+          } else {
+            jawabanKedua.classList.add('d-none');
+            btnToggle.textContent = 'Jawaban lainnya..';
+          }
+        });
+      }
+
+      // Kirim Jawaban Baru
+      if (form && input && containerList) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const teks = input.value.trim();
+
+          if (!teks) {
+            input.focus();
+            showToast('Silakan tuliskan jawaban Anda sebelum mengirim.', 'bi-exclamation-triangle-fill text-warning');
+            return;
+          }
+
+          // Buat kartu jawaban baru
+          const newCard = document.createElement('div');
+          newCard.className = 'card-jawaban-inner-wireframe mt-3';
+          newCard.style.animation = 'fadeIn 0.3s ease';
+
+          newCard.innerHTML = `
+            <div class="d-flex flex-column flex-md-row align-items-start gap-4">
+              <div class="user-info-wireframe d-flex align-items-center gap-3">
+                <div class="wireframe-avatar" style="background-color: #dcfce7; border-color: #bbf7d0; color: #16a34a;">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <div>
+                  <div class="user-name-wireframe">Budi Santoso (Anda)</div>
+                  <div class="user-role-wireframe text-primary">Baru saja</div>
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <p class="question-desc-wireframe">
+                  ${escapeHtml(teks)}
+                </p>
+              </div>
+            </div>
+          `;
+
+          containerList.appendChild(newCard);
+
+          // Update counter
+          totalJawaban += 1;
+          if (labelTotal) {
+            labelTotal.textContent = `Jawaban (${totalJawaban})`;
+          }
+
+          input.value = '';
+          showToast('Jawaban Anda berhasil dikirim!', 'bi-check-circle-fill text-success');
+          newCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1608,3 +1608,202 @@ input:focus-visible,
   }
 }
 
+/* ==========================================================
+   Wireframe Layout - Detail Pertanyaan
+   ========================================================== */
+
+.btn-back-wireframe {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #334155;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-back-wireframe:hover {
+  background-color: #f1f5f9;
+  border-color: #1d68f5;
+  color: #1d68f5;
+  transform: translateX(-2px);
+}
+
+.card-pertanyaan-wireframe {
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.badge-tag-wireframe {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.badge-tag-wireframe.badge-tag-mapel {
+  background-color: #eaf2ff;
+  border-color: #bdd7ff;
+  color: #1d68f5;
+}
+
+.wireframe-divider {
+  border: 0;
+  border-top: 1.5px solid #e2e8f0;
+  margin: 18px 0;
+  opacity: 1;
+}
+
+.wireframe-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #eaf2ff;
+  border: 1.5px solid #bdd7ff;
+  color: #1d68f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.wireframe-avatar-answer {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.user-info-wireframe {
+  min-width: 170px;
+  flex-shrink: 0;
+}
+
+.user-name-wireframe {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.user-role-wireframe {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.question-desc-wireframe {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #334155;
+  margin-bottom: 0;
+}
+
+/* Card Section Jawaban Wireframe */
+.card-jawaban-outer-wireframe {
+  background-color: #f1f5f9;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-top: 24px;
+}
+
+.card-jawaban-inner-wireframe {
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  margin-bottom: 12px;
+  transition: all 0.2s ease;
+}
+
+.card-jawaban-inner-wireframe:hover {
+  border-color: #cbd5e1;
+}
+
+.badge-jawaban-terbaik-wireframe {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fef08a;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.link-jawaban-lainnya {
+  font-size: 0.84rem;
+  color: #64748b;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.link-jawaban-lainnya:hover {
+  color: #1d68f5;
+  text-decoration: underline;
+}
+
+/* Bar Tulis Jawaban Wireframe */
+.bar-input-jawaban-wireframe {
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 6px 8px 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+.bar-input-jawaban-wireframe:focus-within {
+  border-color: #1d68f5;
+  box-shadow: 0 0 0 3px rgba(29, 104, 245, 0.12);
+}
+
+.input-wireframe {
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+.input-wireframe::placeholder {
+  color: #94a3b8;
+}
+
+.btn-kirim-wireframe {
+  background-color: #1d68f5;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 24px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-kirim-wireframe:hover {
+  background-color: #1554c9;
+  color: #ffffff;
+}
+
+
