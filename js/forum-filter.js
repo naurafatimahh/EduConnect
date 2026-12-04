@@ -8,13 +8,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const mapel = document.getElementById("subjectLabel").textContent.trim();
     let tampil = 0;
 
-    document.querySelectorAll(".card-pertanyaan").forEach((kartu) => {
+    document.querySelectorAll(".forum-feed .card-forum").forEach((kartu) => {
       const teks = (selector) =>
         kartu.querySelector(selector).textContent.trim();
       const cocok =
         kartu.textContent.toLowerCase().includes(query) &&
-        (jenjang === "Pilih Jenjang" || teks(".badge-jenjang") === jenjang) &&
-        (mapel === "Pilih Mata Pelajaran" || teks(".badge-mapel") === mapel);
+        (jenjang === "Pilih Jenjang" || teks(".badge-forum-jenjang") === jenjang) &&
+        (mapel === "Pilih Mata Pelajaran" || teks(".badge-forum-mapel") === mapel);
       kartu.hidden = !cocok;
       if (cocok) tampil++;
     });

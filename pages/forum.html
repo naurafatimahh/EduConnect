@@ -15,6 +15,7 @@
 
   <link rel="stylesheet" href="../css/components/common.css">
   <link rel="stylesheet" href="../css/pages/forum.css">
+  <link rel="stylesheet" href="../css/pages/materi.css">
 </head>
 <body>
 
@@ -63,7 +64,7 @@
           <li class="nav-item">
             <a class="nav-link menu-item" href="materi.html">
               <i class="bi bi-book"></i>
-              <span>Materi & Pertanyaan</span>
+              <span>Materi</span>
             </a>
           </li>
 
@@ -95,12 +96,88 @@
           </a>
         </div>
 
-        <div class="search-forum-box mb-4">
-          <div class="d-flex align-items-center bg-white rounded-3 px-3 py-2 border search-forum-inner">
-            <i class="bi bi-search text-muted me-2 fs-6"></i>
-            <input type="search" class="form-control border-0 shadow-none p-0 input-forum-search" placeholder="Cari materi atau pertanyaan..." aria-label="Cari materi atau pertanyaan">
-          </div>
-        </div>
+          <section class="filter-row" aria-label="Pencarian dan filter pertanyaan">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="7.5" />
+                <path d="m16.5 16.5 5 5" />
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Cari Judul Pertanyaan atau topik..."
+                aria-label="Cari judul atau topik"
+              />
+            </label>
+
+            <div class="dropdown-wrap" data-dropdown>
+              <button
+                class="filter-button level-button"
+                type="button"
+                aria-expanded="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m2 8 10-5 10 5-10 5L2 8Z" />
+                  <path d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6" />
+                </svg>
+                <span id="levelLabel">Pilih Jenjang</span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="dropdown-menu level-menu">
+                <button class="dropdown-option" type="button" data-value="Pilih Jenjang">Semua Jenjang</button>
+                <button class="dropdown-option" type="button" data-value="SMP">
+                  <strong>SMP</strong><small>Kelas 7–9</small>
+                </button>
+                <button
+                  class="dropdown-option"
+                  type="button"
+                  data-value="SMA/SMK"
+                >
+                  <span
+                    ><strong>SMA/SMK</strong><small>Kelas 10–12</small></span
+                  >
+                </button>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap subject-wrap" data-dropdown>
+              <button
+                class="filter-button subject-button"
+                type="button"
+                aria-expanded="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3 5.5c3.2-1.6 6.2-1.5 9 0v15c-2.8-1.5-5.8-1.6-9 0v-15ZM21 5.5c-3.2-1.6-6.2-1.5-9 0v15c2.8-1.5 5.8-1.6 9 0v-15Z"
+                  />
+                </svg>
+                <span id="subjectLabel">Pilih Mata Pelajaran</span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="dropdown-menu subject-menu">
+                <button class="dropdown-option" type="button" data-value="Pilih Mata Pelajaran">Semua Mata Pelajaran</button>
+                <button class="dropdown-option" type="button" data-value="Matematika">Matematika</button>
+                <button class="dropdown-option" type="button" data-value="IPA">IPA</button>
+                <button class="dropdown-option" type="button" data-value="IPS">IPS</button>
+                <button class="dropdown-option" type="button" data-value="Fisika">Fisika</button>
+                <button class="dropdown-option" type="button" data-value="Kimia">Kimia</button>
+                <button class="dropdown-option" type="button" data-value="Biologi">Biologi</button>
+                <button class="dropdown-option" type="button" data-value="Bahasa Indonesia">Bahasa Indonesia</button>
+                <button class="dropdown-option" type="button" data-value="Bahasa Inggris">Bahasa Inggris</button>
+                <button class="dropdown-option" type="button" data-value="PPKn">PPKn</button>
+                <button class="dropdown-option" type="button" data-value="Kewarganegaraan">Kewarganegaraan</button>
+                <button class="dropdown-option" type="button" data-value="Pemrograman">Pemrograman</button>
+              </div>
+            </div>
+          </section>
+
+        <p class="text-muted" id="filterKosong" role="status" hidden>
+          Belum ada pertanyaan untuk filter ini.
+        </p>
 
         <div class="forum-feed d-flex flex-column gap-3">
 
@@ -139,11 +216,11 @@
           </article>
 
           <article class="card-forum bg-white rounded-4 border p-4">
-            <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
               <div class="d-flex align-items-center gap-3">
-                <div class="avatar-user flex-shrink-0">NP</div>
+                <div class="avatar-user flex-shrink-0">MP</div>
                 <div>
-                  <h6 class="fw-bold mb-0 text-dark user-name">Naura Patimah</h6>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Nama Pengguna</h6>
                   <small class="text-muted user-sub">5 menit lalu</small>
                 </div>
               </div>
@@ -154,12 +231,11 @@
             </div>
 
             <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
-              <a href="question-detail.html" class="text-dark text-decoration-none">
-                Bagaimana cara menghitung luas segitiga?
-              </a>
+              <a href="question-detail.html" class="text-dark text-decoration-none">Bagaimana cara menyelesaikan persamaan kuadrat dengan rumus abc?</a>
             </h6>
+
             <p class="forum-question-desc text-muted mb-3">
-              Aku pribadi lebih mudah memahami materi kalau melihat penjelasan melalui video. Tapi terkadang buku lebih membantu saat mengerjakan latihan soal. Kalau kalian lebih suka metode belajar yang mana?
+              Aku masih bingung menentukan nilai a, b, dan c lalu memasukkannya ke rumus. Boleh dijelaskan langkahnya beserta contoh soal?
             </p>
 
             <hr class="forum-divider my-2">
@@ -173,27 +249,125 @@
           </article>
 
           <article class="card-forum bg-white rounded-4 border p-4">
-            <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
               <div class="d-flex align-items-center gap-3">
-                <div class="avatar-user flex-shrink-0">NP</div>
+                <div class="avatar-user flex-shrink-0">MP</div>
                 <div>
-                  <h6 class="fw-bold mb-0 text-dark user-name">Naura Patimah</h6>
-                  <small class="text-muted user-sub">5 menit lalu</small>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Nama Pengguna</h6>
+                  <small class="text-muted user-sub">20 menit lalu</small>
                 </div>
               </div>
               <div class="d-flex align-items-center gap-2">
-                <span class="badge-forum-mapel">Matematika</span>
+                <span class="badge-forum-mapel">Bahasa Indonesia</span>
+                <span class="badge-forum-jenjang">SMP</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Apa perbedaan teks eksposisi dan teks argumentasi?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Keduanya sama-sama memuat pendapat dan fakta. Bagaimana cara membedakannya saat mengerjakan soal?
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">3 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">MP</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Nama Pengguna</h6>
+                  <small class="text-muted user-sub">1 jam lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">IPA</span>
+                <span class="badge-forum-jenjang">SMP</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Mengapa langit berwarna biru pada siang hari?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Aku pernah dengar ini berkaitan dengan hamburan cahaya, tapi belum paham maksudnya. Bisa dijelaskan dengan bahasa sederhana?
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">1 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">MP</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Nama Pengguna</h6>
+                  <small class="text-muted user-sub">1 hari lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">Kimia</span>
                 <span class="badge-forum-jenjang">SMA/SMK</span>
               </div>
             </div>
 
             <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
-              <a href="question-detail.html" class="text-dark text-decoration-none">
-                Bagaimana cara menghitung luas segitiga?
-              </a>
+              <a href="#" class="text-dark text-decoration-none">Bagaimana cara menyetarakan persamaan reaksi kimia?</a>
             </h6>
+
             <p class="forum-question-desc text-muted mb-3">
-              Aku pribadi lebih mudah memahami materi kalau melihat penjelasan melalui video. Tapi terkadang buku lebih membantu saat mengerjakan latihan soal. Kalau kalian lebih suka metode belajar yang mana?
+              Aku sering salah menentukan koefisien. Apakah ada urutan yang mudah diikuti supaya jumlah atomnya sama?
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">4 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">DA</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Dinda Ayu</h6>
+                  <small class="text-muted user-sub">2 hari lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">Matematika</span>
+                <span class="badge-forum-jenjang">SMP</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Bagaimana cara menghitung keliling dan luas lingkaran?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Aku masih sering tertukar antara rumus keliling dan luas. Kapan memakai diameter dan kapan memakai jari-jari?
             </p>
 
             <hr class="forum-divider my-2">
@@ -202,6 +376,303 @@
               <span class="text-success fw-semibold small d-flex align-items-center gap-1">
                 <i class="bi bi-check-circle"></i>
                 <span class="text-dark">2 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">RP</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Raka Pratama</h6>
+                  <small class="text-muted user-sub">2 hari lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">IPA</span>
+                <span class="badge-forum-jenjang">SMP</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Apa saja tahapan fotosintesis pada tumbuhan?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Apa saja yang dibutuhkan tumbuhan saat fotosintesis, dan apa yang dihasilkan di setiap tahapnya?
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">3 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">SN</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Salsa Nabila</h6>
+                  <small class="text-muted user-sub">3 hari lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">IPS</span>
+                <span class="badge-forum-jenjang">SMP</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Apa penyebab utama terjadinya Perang Diponegoro?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Untuk persiapan ulangan, aku ingin memahami latar belakang perang ini secara runtut. Apa pemicu utamanya?
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">1 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">BS</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Bima Saputra</h6>
+                  <small class="text-muted user-sub">3 hari lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">Bahasa Inggris</span>
+                <span class="badge-forum-jenjang">SMP</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Kapan menggunakan simple past dan present perfect?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Aku bingung memilih tenses ketika kejadiannya sudah lewat. Ada ciri kata keterangan yang bisa dijadikan patokan?
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">4 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">CL</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Citra Lestari</h6>
+                  <small class="text-muted user-sub">4 hari lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">PPKn</span>
+                <span class="badge-forum-jenjang">SMP</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Apa contoh penerapan sila keempat di sekolah?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Ada tugas mencari contoh musyawarah di lingkungan sekolah. Contoh apa saja yang paling sesuai?
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">2 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">FR</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Fajar Ramadhan</h6>
+                  <small class="text-muted user-sub">4 hari lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">Fisika</span>
+                <span class="badge-forum-jenjang">SMA/SMK</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Bagaimana cara menerapkan hukum Newton II pada bidang miring?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Aku kesulitan menguraikan gaya berat pada bidang miring. Gaya mana yang memakai sinus dan mana yang memakai cosinus?
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">3 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">NP</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Nadia Putri</h6>
+                  <small class="text-muted user-sub">5 hari lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">Biologi</span>
+                <span class="badge-forum-jenjang">SMA/SMK</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Apa perbedaan mitosis dan meiosis?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Keduanya sama-sama pembelahan sel. Apa bedanya dari jumlah sel anak, kromosom, dan tempat terjadinya?
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">5 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">YF</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Yoga Firmansyah</h6>
+                  <small class="text-muted user-sub">5 hari lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">Bahasa Indonesia</span>
+                <span class="badge-forum-jenjang">SMA/SMK</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Bagaimana cara menentukan ide pokok sebuah paragraf?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Kadang kalimat utamanya ada di akhir, kadang di awal. Bagaimana cara cepat menemukannya?
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">1 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">AR</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Aulia Rahma</h6>
+                  <small class="text-muted user-sub">6 hari lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">Kewarganegaraan</span>
+                <span class="badge-forum-jenjang">SMA/SMK</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Apa yang dimaksud dengan Wawasan Nusantara?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Aku ingin memahami pengertiannya beserta contoh penerapannya dalam kehidupan sehari-hari.
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">2 Jawaban</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="card-forum bg-white rounded-4 border p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar-user flex-shrink-0">RH</div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark user-name">Rizky Hidayat</h6>
+                  <small class="text-muted user-sub">1 minggu lalu</small>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge-forum-mapel">Pemrograman</span>
+                <span class="badge-forum-jenjang">SMA/SMK</span>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-dark forum-question-title mb-2 judul-tanya">
+              <a href="#" class="text-dark text-decoration-none">Apa perbedaan perulangan for dan while?</a>
+            </h6>
+
+            <p class="forum-question-desc text-muted mb-3">
+              Dalam kondisi seperti apa sebaiknya memakai for, dan kapan lebih tepat memakai while?
+            </p>
+
+            <hr class="forum-divider my-2">
+
+            <div class="d-flex justify-content-end align-items-center pt-2">
+              <span class="text-success fw-semibold small d-flex align-items-center gap-1">
+                <i class="bi bi-check-circle"></i>
+                <span class="text-dark">4 Jawaban</span>
               </span>
             </div>
           </article>
@@ -216,6 +687,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/forum.js"></script>
   <script src="../js/script.js"></script>
+  <script src="../js/materi.js"></script>
+  <script src="../js/forum-filter.js"></script>
 
 </body>
 </html>
