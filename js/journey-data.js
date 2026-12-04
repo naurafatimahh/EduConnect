@@ -30,10 +30,10 @@ function bacaPerjalanan() {
       isi("Struktur Data: Stack dan Queue", "Pemrograman", 10),
     ],
     questions: [
-      isi("Bagaimana cara menyelesaikan persamaan kuadrat?", "Matematika", 0),
-      isi("Apa perbedaan stack dan queue?", "Pemrograman", 9),
+      isi("Bagaimana cara menyelesaikan persamaan kuadrat dengan rumus abc?", "Matematika", 0),
+      isi("Apa perbedaan perulangan for dan while?", "Pemrograman", 9),
     ],
-    answers: [isi("Cara menyetarakan persamaan reaksi kimia", "Kimia", 12)],
+    answers: [isi("Bagaimana cara menyetarakan persamaan reaksi kimia?", "Kimia", 12)],
   };
 }
 

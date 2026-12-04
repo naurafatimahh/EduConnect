@@ -211,3 +211,36 @@ Poin berikut belum dijelaskan secara rinci pada site structure:
   https://www.figma.com/design/2HWUkPL2H9lqIZcnbPTI8Z/EduConnect?node-id=27-2
 - Deskripsi Site Structure EduConnect yang diberikan pengguna.
 
+## 13. Perubahan Versi 2
+
+Bagian ini melengkapi isi di atas. Jika bertentangan, bagian ini yang berlaku.
+
+### Perubahan struktur dan alur
+- Menu "Materi & Pertanyaan" menjadi **Materi**; daftar pertanyaan dipusatkan di **Forum**.
+- Pencarian di Beranda mencari pertanyaan dan membuka Forum. Materi dicari di halaman Materi.
+- Pilihan jenjang di Beranda memfilter Pertanyaan Terbaru. Filter mata pelajaran tersedia di Forum dan Materi (menggantikan kategori mata pelajaran per jenjang, FR-03).
+- Pengguna harus masuk akun untuk membuka halaman selain login dan daftar.
+
+### Kebutuhan fungsional tambahan
+
+| ID | Kebutuhan | Prioritas |
+|---|---|---|
+| FR-12 | Sistem menyediakan daftar, masuk, dan keluar akun (simulasi). | Should |
+| FR-13 | Forum menyediakan pencarian serta filter jenjang dan mata pelajaran. | Must |
+| FR-14 | Beranda dan Profil menampilkan Perjalanan Belajar. | Should |
+| FR-15 | Pengguna dapat menandai materi selesai. | Should |
+| FR-16 | Sistem menampilkan EduPoints, level, dan badge. | Could |
+
+### Aturan EduPoints
+- Jawaban: +2 poin. Jawaban ditandai membantu: +10 poin.
+- Level naik setiap 50 poin.
+- Badge **Helpful Friend**: 5 jawaban membantu. Badge **Active Learner**: 5 materi selesai.
+
+### Perubahan ruang lingkup
+- Simulasi akun dan reputasi (EduPoints) kini termasuk ruang lingkup.
+- Backend, database, dan autentikasi nyata tetap di luar ruang lingkup. Data disimpan di browser, dan angka "jawaban membantu" masih data contoh.
+
+### Jawaban atas bagian 11
+- Login diperlukan, dan data prototipe disimpan di browser.
+- "Materi" adalah konten pembelajaran, terpisah dari pertanyaan di Forum.
+- Penetapan jawaban terbaik belum diputuskan.

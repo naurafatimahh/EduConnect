@@ -488,3 +488,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+a.profile-question:hover,
+a.profile-question:focus-visible {
+  border-color: var(--color-primary-muted);
+  background: var(--color-primary-light);
+}

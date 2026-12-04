@@ -32,8 +32,9 @@ document.addEventListener('DOMContentLoaded', function () {
     return wrap;
   }
 
-  function item(title, pills) {
-    const card = el('article', 'profile-question');
+  function item(title, pills, href) {
+    const card = el('a', 'profile-question d-block text-decoration-none');
+    card.href = href;
     card.appendChild(el('h4', '', title));
     const row = el('div');
     pills.forEach(function (text) { row.appendChild(el('span', '', text)); });
@@ -119,7 +120,9 @@ document.addEventListener('DOMContentLoaded', function () {
     learnedBox.appendChild(empty('Belum ada materi yang ditandai selesai. Buka sebuah materi lalu klik Tandai Selesai.'));
   }
   learned.forEach(function (x) {
-    learnedBox.appendChild(item(x.title, [x.subject, x.level, dateText(x.time)]));
+    learnedBox.appendChild(item(x.title, [x.subject, x.level, dateText(x.time)],
+      // baru Integral Tentu yang punya halaman detail; materi lain dibuka lewat pencarian
+      x.title.indexOf('Integral Tentu') === 0 ? 'detail-materi.html' : 'materi.html?q=' + encodeURIComponent(x.title)));
   });
 
   // Riwayat pertanyaan dan jawaban (10 terbaru)
@@ -132,6 +135,7 @@ document.addEventListener('DOMContentLoaded', function () {
     historyBox.appendChild(empty('Belum ada pertanyaan atau jawaban yang kamu kirim.'));
   }
   history.forEach(function (x) {
-    historyBox.appendChild(item(x.title, [x.kind, x.subject, dateText(x.time)]));
+    historyBox.appendChild(item(x.title, [x.kind, x.subject, dateText(x.time)],
+      'forum.html?q=' + encodeURIComponent(x.title)));
   });
 });
