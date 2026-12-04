@@ -100,3 +100,13 @@
 }
 
 html {
+
+.avatar-user {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 600;
+}

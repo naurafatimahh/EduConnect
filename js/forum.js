@@ -30,7 +30,7 @@
     who.appendChild(el('div', 'avatar-user flex-shrink-0', initials));
     const info = el('div');
     info.appendChild(el('h6', 'fw-bold mb-0 text-dark user-name', q.author));
-    info.appendChild(el('small', 'text-muted user-sub', q.level.split('/')[0] + ' · ' + ago(q.time)));
+    info.appendChild(el('small', 'text-muted user-sub', ago(q.time)));
     who.appendChild(info);
     const badges = el('div', 'd-flex align-items-center gap-2');
     badges.appendChild(el('span', 'badge-forum-mapel', q.subject));
