@@ -29,4 +29,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+    if (location.hash === "#journey") {
+        document.querySelector('[data-tab="journey"]').click();
+    }
+
 });

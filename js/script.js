@@ -34,6 +34,44 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // Ringkasan Perjalanan Belajar di Beranda.
+  // shortcut: hitungan minggu sama dengan journey.js, satukan kalau aturannya berubah.
+  const targetBar = document.getElementById("targetBar");
+
+  if (targetBar) {
+    const baca = function (key) {
+      try {
+        return JSON.parse(localStorage.getItem(key)) || [];
+      } catch (e) {
+        return [];
+      }
+    };
+    const materi = baca("educonnectLearned");
+    const tanya = baca("educonnectQuestions");
+    const jawab = baca("educonnectAnswers");
+
+    const now = new Date();
+    const senin = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() - ((now.getDay() + 6) % 7),
+    ).getTime();
+    const selesai = materi.concat(tanya, jawab).filter(function (x) {
+      return x.time >= senin;
+    }).length;
+    const target =
+      parseInt(localStorage.getItem("educonnectWeeklyTarget"), 10) || 3;
+    const persen = Math.min(100, Math.round((selesai / target) * 100));
+
+    targetBar.setAttribute("aria-valuenow", persen);
+    targetBar.firstElementChild.style.width = persen + "%";
+    document.getElementById("targetTeks").textContent =
+      selesai + " dari " + target + " aktivitas";
+    document.getElementById("jumlahMateri").textContent = materi.length;
+    document.getElementById("jumlahTanya").textContent = tanya.length;
+    document.getElementById("jumlahJawab").textContent = jawab.length;
+  }
+
   const inputCari = document.getElementById("inputCari");
   const tombolHapus = document.getElementById("tombolHapusCari");
 
