@@ -80,7 +80,6 @@
 
 .level-button {
   width: 210px;
-  border-color: #1d68f5;
 }
 
 .subject-button {
@@ -95,7 +94,7 @@
   stroke-width: 2;
 }
 
-.dropdown-menu {
+.dropdown-wrap .dropdown-menu {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
@@ -109,7 +108,7 @@
   z-index: 20;
 }
 
-.dropdown-menu.is-open {
+.dropdown-wrap .dropdown-menu.is-open {
   display: block;
 }
 
