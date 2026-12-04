@@ -62,9 +62,13 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("targetTeks").textContent =
       selesai + " dari " + target + " aktivitas";
     const edu = hitungEduPoints(data);
-    document.getElementById("eduRingkas").textContent =
-      edu.poin + " EduPoints · Level " + edu.level + " · " +
-      (50 - edu.keLevel) + " poin lagi ke Level " + (edu.level + 1);
+    document.getElementById("eduLevelHome").textContent = edu.level;
+    document.getElementById("eduPoinHome").textContent = edu.poin;
+    document.getElementById("eduSisaHome").textContent =
+      50 - edu.keLevel + " poin lagi ke Level " + (edu.level + 1);
+    const eduBar = document.getElementById("eduBarHome");
+    eduBar.setAttribute("aria-valuenow", edu.keLevel);
+    eduBar.firstElementChild.style.width = edu.keLevel * 2 + "%";
     document.getElementById("jumlahMateri").textContent = materi.length;
     document.getElementById("jumlahTanya").textContent = tanya.length;
     document.getElementById("jumlahJawab").textContent = jawab.length;
