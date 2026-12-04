@@ -11,6 +11,29 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 70 * index);
   });
 
+  // Filter "Pertanyaan Terbaru" sesuai jenjang; klik lagi untuk tampilkan semua.
+  const kartuJenjang = document.querySelectorAll(".card-jenjang[data-jenjang]");
+
+  kartuJenjang.forEach(function (kartu) {
+    kartu.addEventListener("click", function (event) {
+      event.preventDefault();
+      const pilih = kartu.classList.contains("active")
+        ? ""
+        : kartu.dataset.jenjang;
+
+      kartuJenjang.forEach(function (k) {
+        const aktif = k.dataset.jenjang === pilih;
+        k.classList.toggle("active", aktif);
+        k.setAttribute("aria-pressed", aktif);
+      });
+
+      document.querySelectorAll(".card-pertanyaan").forEach(function (item) {
+        const jenjang = item.querySelector(".badge-jenjang").textContent.trim();
+        item.hidden = pilih !== "" && jenjang !== pilih;
+      });
+    });
+  });
+
   const inputCari = document.getElementById("inputCari");
   const tombolHapus = document.getElementById("tombolHapusCari");
 
