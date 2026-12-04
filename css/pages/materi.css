@@ -582,3 +582,15 @@
     width: 100%;
   }
 }
+
+.save-button + .save-button {
+  margin-top: 10px;
+}
+
+#saveLesson.saved svg {
+  fill: currentColor;
+}
+
+.complete-button.saved {
+  background: #15803d;
+}
