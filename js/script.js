@@ -1,108 +1,132 @@
-document.addEventListener('DOMContentLoaded', function () {
-
+document.addEventListener("DOMContentLoaded", function () {
   const elemenAnimasi = document.querySelectorAll(
-    '.banner-box, .search-container, .search-forum-box, .card-jenjang, .card-pertanyaan, .card-forum'
+    ".banner-box, .search-container, .search-forum-box, .card-jenjang, .card-pertanyaan, .card-forum",
   );
 
   elemenAnimasi.forEach(function (elemen, index) {
-    elemen.classList.add('fade-in-awal');
+    elemen.classList.add("fade-in-awal");
 
     setTimeout(function () {
-      elemen.classList.add('fade-in-tampil');
+      elemen.classList.add("fade-in-tampil");
     }, 70 * index);
   });
 
+  const inputCari = document.getElementById("inputCari");
+  const tombolHapus = document.getElementById("tombolHapusCari");
 
-  const kartuJenjang = document.querySelectorAll('.card-jenjang');
+  if (inputCari && tombolHapus) {
+    const sinkron = function () {
+      tombolHapus.classList.toggle("tampil", inputCari.value.length > 0);
+    };
 
-  kartuJenjang.forEach(function (kartu) {
-    kartu.addEventListener('click', function () {
-      kartuJenjang.forEach(k => k.classList.remove('active'));
-      this.classList.add('active');
+    inputCari.addEventListener("input", sinkron);
+    tombolHapus.addEventListener("click", function () {
+      inputCari.value = "";
+      sinkron();
+      inputCari.focus();
     });
-  });
-
-
+    sinkron();
+  }
 });
 
-const profileKey = 'educonnectFigmaProfile';
+const profileKey = "educonnectFigmaProfile";
 const profileDefaults = {
-  fullName: 'Naura',
-  username: 'naurafatimah',
-  email: 'naurff@gmail.com',
-  level: 'SMA/SMK',
-  schoolClass: 'Kelas 11',
-  school: 'SMK Yadika 12',
-  bio: '',
-  photo: ''
+  fullName: "Naura",
+  username: "naurafatimah",
+  email: "naurff@gmail.com",
+  level: "SMA/SMK",
+  schoolClass: "Kelas 11",
+  school: "SMK Yadika 12",
+  bio: "",
+  photo: "",
 };
 
 let profile;
 try {
-  profile = Object.assign({}, profileDefaults, JSON.parse(localStorage.getItem(profileKey) || '{}'));
+  profile = Object.assign(
+    {},
+    profileDefaults,
+    JSON.parse(localStorage.getItem(profileKey) || "{}"),
+  );
 } catch (error) {
   profile = Object.assign({}, profileDefaults);
 }
 
-document.querySelectorAll('.profile-tab').forEach(function (button) {
-  button.addEventListener('click', function () {
-    document.querySelectorAll('.profile-tab').forEach(function (tab) {
-      tab.classList.remove('active');
+document.querySelectorAll(".profile-tab").forEach(function (button) {
+  button.addEventListener("click", function () {
+    document.querySelectorAll(".profile-tab").forEach(function (tab) {
+      tab.classList.remove("active");
     });
-    document.querySelectorAll('.profile-tab-content').forEach(function (content) {
-      content.classList.remove('active');
-    });
-    button.classList.add('active');
+    document
+      .querySelectorAll(".profile-tab-content")
+      .forEach(function (content) {
+        content.classList.remove("active");
+      });
+    button.classList.add("active");
     const content = document.getElementById(button.dataset.tab);
-    if (content) content.classList.add('active');
+    if (content) content.classList.add("active");
   });
 });
 
-const profileName = document.getElementById('profileName');
+const profileName = document.getElementById("profileName");
 if (profileName) {
   profileName.textContent = profile.fullName;
-  document.getElementById('profileUsername').textContent = '@' + profile.username;
-  document.getElementById('profileEmail').textContent = profile.email;
-  document.getElementById('profileLevel').textContent = profile.level;
-  document.getElementById('profileClass').textContent = profile.schoolClass;
-  document.getElementById('profileSchool').textContent = profile.school || '-';
+  document.getElementById("profileUsername").textContent =
+    "@" + profile.username;
+  document.getElementById("profileEmail").textContent = profile.email;
+  document.getElementById("profileLevel").textContent = profile.level;
+  document.getElementById("profileClass").textContent = profile.schoolClass;
+  document.getElementById("profileSchool").textContent = profile.school || "-";
 
   if (profile.photo) {
-    const photo = document.getElementById('profilePhoto');
-    photo.innerHTML = '<img src="' + profile.photo + '" alt="Foto Profil ' + profile.fullName + '">';
+    const photo = document.getElementById("profilePhoto");
+    photo.innerHTML =
+      '<img src="' +
+      profile.photo +
+      '" alt="Foto Profil ' +
+      profile.fullName +
+      '">';
   }
 }
 
-const profileForm = document.getElementById('profileForm');
+const profileForm = document.getElementById("profileForm");
 if (profileForm) {
-  const fieldIds = ['fullName', 'username', 'email', 'level', 'schoolClass', 'school', 'bio'];
+  const fieldIds = [
+    "fullName",
+    "username",
+    "email",
+    "level",
+    "schoolClass",
+    "school",
+    "bio",
+  ];
   fieldIds.forEach(function (id) {
     const field = document.getElementById(id);
-    if (field) field.value = profile[id] || '';
+    if (field) field.value = profile[id] || "";
   });
 
-  let selectedPhoto = profile.photo || '';
-  const photoInput = document.getElementById('photoInput');
-  const photoPreview = document.getElementById('photoPreview');
+  let selectedPhoto = profile.photo || "";
+  const photoInput = document.getElementById("photoInput");
+  const photoPreview = document.getElementById("photoPreview");
 
   if (selectedPhoto) {
     photoPreview.style.backgroundImage = 'url("' + selectedPhoto + '")';
-    photoPreview.innerHTML = '';
+    photoPreview.innerHTML = "";
   }
 
-  photoInput.addEventListener('change', function () {
+  photoInput.addEventListener("change", function () {
     const file = photoInput.files[0];
     if (!file) return;
 
-    if (!['image/jpeg', 'image/png'].includes(file.type)) {
-      alert('Foto harus berformat JPG atau PNG.');
-      photoInput.value = '';
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
+      alert("Foto harus berformat JPG atau PNG.");
+      photoInput.value = "";
       return;
     }
 
     if (file.size > 2 * 1024 * 1024) {
-      alert('Ukuran foto maksimal 2 MB.');
-      photoInput.value = '';
+      alert("Ukuran foto maksimal 2 MB.");
+      photoInput.value = "";
       return;
     }
 
@@ -110,12 +134,12 @@ if (profileForm) {
     reader.onload = function (event) {
       selectedPhoto = event.target.result;
       photoPreview.style.backgroundImage = 'url("' + selectedPhoto + '")';
-      photoPreview.innerHTML = '';
+      photoPreview.innerHTML = "";
     };
     reader.readAsDataURL(file);
   });
 
-  profileForm.addEventListener('submit', function (event) {
+  profileForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
     if (!profileForm.checkValidity()) {
@@ -130,14 +154,14 @@ if (profileForm) {
     data.photo = selectedPhoto;
     localStorage.setItem(profileKey, JSON.stringify(data));
 
-    const toast = document.getElementById('profileToast');
+    const toast = document.getElementById("profileToast");
     if (toast) {
-      toast.classList.add('show');
+      toast.classList.add("show");
       setTimeout(function () {
-        window.location.href = 'profile.html';
+        window.location.href = "profile.html";
       }, 850);
     } else {
-      window.location.href = 'profile.html';
+      window.location.href = "profile.html";
     }
   });
-};
+}

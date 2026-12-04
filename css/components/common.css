@@ -23,8 +23,8 @@
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
-  background-color: #F8FAFC;
+  font-family: "Poppins", sans-serif;
+  background-color: #f8fafc;
   color: #334155;
   margin: 0;
   padding: 0;
@@ -37,7 +37,7 @@ body {
 .badge-forum-jenjang,
 .user-sub,
 .forum-question-desc {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .topbar {
@@ -133,10 +133,12 @@ body {
   border-radius: 10px;
   text-decoration: none;
   transition: all 0.2s ease;
+  line-height: 1.35;
 }
 
 .menu-item i {
   font-size: 1.2rem;
+  flex-shrink: 0;
 }
 
 .menu-item:hover {
@@ -174,7 +176,9 @@ html {
 .fade-in-awal {
   opacity: 0;
   transform: translateY(12px);
-  transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+  transition:
+    opacity 0.35s ease-out,
+    transform 0.35s ease-out;
 }
 
 .fade-in-tampil {
@@ -209,23 +213,23 @@ input:focus-visible,
 }
 
 .topbar {
-  background: #FFFFFF;
-  border-bottom-color: #E2E8F0;
+  background: #ffffff;
+  border-bottom-color: #e2e8f0;
 }
 
 .sidebar {
-  background: #FFFFFF;
-  border-right-color: #E2E8F0;
+  background: #ffffff;
+  border-right-color: #e2e8f0;
 }
 
 .menu-item.active {
-  background: #1D68F5;
+  background: #1d68f5;
   box-shadow: 0 4px 10px rgba(29, 104, 245, 0.12);
 }
 
 .banner-box {
-  background: #EAF2FF;
-  border: 1px solid #BDD7FF;
+  background: #eaf2ff;
+  border: 1px solid #bdd7ff;
   border-radius: 12px !important;
 }
 
@@ -235,7 +239,7 @@ input:focus-visible,
 .judul-tanya,
 .forum-question-title,
 .user-name {
-  color: #0F172A;
+  color: #0f172a;
 }
 
 .banner-desc,
@@ -245,19 +249,19 @@ input:focus-visible,
 
 .card-jenjang {
   min-height: 82px;
-  border: 1.5px solid #E2E8F0;
+  border: 1.5px solid #e2e8f0;
   border-radius: 12px;
 }
 
 .card-jenjang.active {
-  border: 2px solid #1D68F5;
-  background: #FFFFFF;
+  border: 2px solid #1d68f5;
+  background: #ffffff;
   box-shadow: 0 6px 18px rgba(29, 104, 245, 0.08);
 }
 
 .card-pertanyaan,
 .card-forum {
-  border: 1px solid #E2E8F0;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
 }
 
@@ -267,46 +271,46 @@ input:focus-visible,
 
 .card-pertanyaan:hover,
 .card-forum:hover {
-  border-color: #93C5FD;
+  border-color: #93c5fd;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
   transform: translateY(-1px);
 }
 
 .badge-mapel,
 .badge-forum-mapel {
-  background: #EAF2FF;
-  color: #1D68F5;
+  background: #eaf2ff;
+  color: #1d68f5;
 }
 
 .badge-jenjang,
 .badge-forum-jenjang {
-  background: #F1F5F9;
-  color: #64748B;
+  background: #f1f5f9;
+  color: #64748b;
   border: 0;
 }
 
 .avatar-user,
 .profile-circle,
 .jenjang-icon {
-  background: #EAF2FF;
-  color: #1D68F5;
+  background: #eaf2ff;
+  color: #1d68f5;
 }
 
 .profile-circle {
-  border: 1.5px solid #BDD7FF;
+  border: 1.5px solid #bdd7ff;
 }
 
 .tombol-cari,
 .btn-ajukan-pertanyaan,
 .tombol-tanya-fab {
-  background: #1D68F5;
+  background: #1d68f5;
   box-shadow: none;
 }
 
 .tombol-cari:hover,
 .btn-ajukan-pertanyaan:hover,
 .tombol-tanya-fab:hover {
-  background: #1554C9;
+  background: #1554c9;
 }
 
 .tombol-tanya-fab {
@@ -353,7 +357,7 @@ input:focus-visible,
     height: auto;
     position: static;
     border-right: none;
-    border-bottom: 1px solid #E2E8F0;
+    border-bottom: 1px solid #e2e8f0;
     padding: 10px 12px;
   }
 
@@ -479,4 +483,3 @@ input:focus-visible,
     height: 36px;
   }
 }
-

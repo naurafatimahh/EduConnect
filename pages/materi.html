@@ -1,139 +1,325 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Materi | EduConnect</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../css/components/common.css" />
-  <link rel="stylesheet" href="../css/pages/materi.css" />
-</head>
-<body>
-  <header class="topbar sticky-top">
-    <div class="topbar-inner d-flex align-items-center justify-content-between px-4">
-      <a href="../index.html" class="d-flex align-items-center gap-2 text-decoration-none logo-link">
-        <div class="logo-box"><i class="bi bi-mortarboard-fill text-white"></i></div>
-        <span class="logo-text">EduConnect</span>
-      </a>
-      <div class="d-flex align-items-center gap-3">
-        <a href="#" class="nav-icon-btn" title="Notifikasi" aria-label="Notifikasi"><i class="bi bi-bell"></i></a>
-        <a href="profile.html" class="profile-circle" title="Profil Saya"><i class="bi bi-person"></i></a>
-      </div>
-    </div>
-  </header>
-
-  <div class="dashboard-body">
-    <aside class="sidebar">
-      <nav class="sidebar-nav">
-        <ul class="nav flex-column gap-2">
-          <li class="nav-item"><a class="nav-link menu-item" href="../index.html"><i class="bi bi-house-door"></i><span>Beranda</span></a></li>
-          <li class="nav-item"><a class="nav-link menu-item active" href="materi.html" aria-current="page"><i class="bi bi-book-fill"></i><span>Materi &amp; Pertanyaan</span></a></li>
-          <li class="nav-item"><a class="nav-link menu-item" href="forum.html"><i class="bi bi-chat-left-text"></i><span>Forum</span></a></li>
-          <li class="nav-item"><a class="nav-link menu-item" href="login.html"><i class="bi bi-person"></i><span>Profil / Masuk</span></a></li>
-        </ul>
-      </nav>
-    </aside>
-
-    <main class="main-content list-main">
-      <div class="content-container">
-      <h1 class="page-title">Materi</h1>
-
-      <section class="filter-row" aria-label="Pencarian dan filter materi">
-        <label class="search-box">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.5 16.5 5 5"/></svg>
-          <input id="searchInput" type="search" placeholder="Cari Judul Pertanyaan atau topik..." aria-label="Cari judul atau topik" />
-        </label>
-
-        <div class="dropdown-wrap" data-dropdown>
-          <button class="filter-button level-button" type="button" aria-expanded="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6"/></svg>
-            <span id="levelLabel">Pilih Jenjang</span>
-            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="dropdown-menu level-menu is-open">
-            <button class="dropdown-option" type="button" data-value="SMP">
-              <strong>SMP</strong><small>Kelas 7–9</small>
-            </button>
-            <button class="dropdown-option selected" type="button" data-value="SMA/SMK">
-              <span><strong>SMA/SMK</strong><small>Kelas 10–12</small></span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
-            </button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materi | EduConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="../css/components/common.css" />
+    <link rel="stylesheet" href="../css/pages/materi.css" />
+  </head>
+  <body>
+    <header class="topbar sticky-top">
+      <div
+        class="topbar-inner d-flex align-items-center justify-content-between px-4"
+      >
+        <a
+          href="../index.html"
+          class="d-flex align-items-center gap-2 text-decoration-none logo-link"
+        >
+          <div class="logo-box">
+            <i class="bi bi-mortarboard-fill text-white"></i>
           </div>
-        </div>
-
-        <div class="dropdown-wrap subject-wrap" data-dropdown>
-          <button class="filter-button subject-button" type="button" aria-expanded="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.2-1.6 6.2-1.5 9 0v15c-2.8-1.5-5.8-1.6-9 0v-15ZM21 5.5c-3.2-1.6-6.2-1.5-9 0v15c2.8-1.5 5.8-1.6 9 0v-15Z"/></svg>
-            <span id="subjectLabel">Pilih Mata Pelajaran</span>
-            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="dropdown-menu subject-menu">
-            <button class="dropdown-option" type="button" data-value="Matematika">Matematika</button>
-            <button class="dropdown-option" type="button" data-value="Kimia">Kimia</button>
-            <button class="dropdown-option" type="button" data-value="Kewarganegaraan">Kewarganegaraan</button>
-            <button class="dropdown-option" type="button" data-value="Pemrograman">Pemrograman</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="material-list" id="materialList" aria-label="Daftar materi">
-        <a class="material-card" href="detail-materi.html" data-subject="Matematika" data-level="SMA/SMK">
-          <span class="material-icon math-icon">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 11v17M13.5 19.5h17M43 18h13M43 46h13M17 41l16 16M33 41 17 57M47.5 37v18M39 46h17"/></svg>
-          </span>
-          <span class="material-info">
-            <strong>Integral Tentu: Cara Menghitung dan Contohnya</strong>
-            <span class="material-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6"/></svg>Matematika <i>•</i> SMA</span>
-          </span>
+          <span class="logo-text">EduConnect</span>
         </a>
-
-        <article class="material-card" data-subject="Kimia" data-level="SMA/SMK">
-          <span class="material-icon chemistry-icon">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 9h20M27 9v20L11 54c-1.7 3 0 5 3 5h36c3 0 5-2 3-5L37 29V9M20 43h24M43 49l4-8 4 8 8 4-8 4-4 8-4-8-8-4 8-4Z"/></svg>
-          </span>
-          <span class="material-info">
-            <strong>Reaksi Redoks: Pengertian dan Penerapannya</strong>
-            <span class="material-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6"/></svg>Kimia <i>•</i> SMA</span>
-          </span>
-        </article>
-
-        <article class="material-card" data-subject="Kewarganegaraan" data-level="SMK">
-          <span class="material-icon globe-icon">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><path d="M14 16c5-3 10-2 12 2 2 4-1 7-4 9-3 2-8 1-10 6M26 6c7 3 11 7 10 12-1 4-5 5-8 8-2 2-2 7 2 9 3 2 6 1 8 4 2 3-1 8 2 12M51 17c-4 1-7 4-8 8-1 4 2 7 6 7M49 47c-3 1-5 3-7 7"/></svg>
-          </span>
-          <span class="material-info">
-            <strong>Dinamika Wawasan Nusantara</strong>
-            <span class="material-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6"/></svg>Kewarganegaraan <i>•</i> SMK</span>
-          </span>
-        </article>
-
-        <article class="material-card" data-subject="Pemrograman" data-level="SMK">
-          <span class="material-icon laptop-icon">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="12" width="46" height="34" rx="5"/><path d="M3 54h58"/></svg>
-          </span>
-          <span class="material-info">
-            <strong>Struktur Data: Stack dan Queue</strong>
-            <span class="material-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6"/></svg>Pemrograman <i>•</i> SMK</span>
-          </span>
-        </article>
-        <p class="empty-state" id="emptyState">Materi tidak ditemukan.</p>
-      </section>
-
-      <nav class="pagination" aria-label="Halaman materi">
-        <button class="page-button prev" type="button" aria-label="Halaman sebelumnya">&lt;</button>
-        <button class="page-button current" type="button" aria-current="page">1</button>
-        <button class="page-button" type="button">2</button>
-        <button class="page-button" type="button">3</button>
-        <button class="page-button" type="button">4</button>
-        <button class="page-button next" type="button" aria-label="Halaman berikutnya">&gt;</button>
-      </nav>
+        <div class="d-flex align-items-center gap-3">
+          <a
+            href="#"
+            class="nav-icon-btn"
+            title="Notifikasi"
+            aria-label="Notifikasi"
+            ><i class="bi bi-bell"></i
+          ></a>
+          <a href="profile.html" class="profile-circle" title="Profil Saya"
+            ><i class="bi bi-person"></i
+          ></a>
+        </div>
       </div>
-    </main>
-  </div>
-  <script src="../js/materi.js"></script>
-</body>
+    </header>
+
+    <div class="dashboard-body">
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <ul class="nav flex-column gap-2">
+            <li class="nav-item">
+              <a class="nav-link menu-item" href="../index.html"
+                ><i class="bi bi-house-door"></i><span>Beranda</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link menu-item active"
+                href="materi.html"
+                aria-current="page"
+                ><i class="bi bi-book-fill"></i
+                ><span>Materi &amp; Pertanyaan</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link menu-item" href="forum.html"
+                ><i class="bi bi-chat-left-text"></i><span>Forum</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link menu-item" href="login.html"
+                ><i class="bi bi-person"></i><span>Profil / Masuk</span></a
+              >
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content list-main">
+        <div class="content-container">
+          <h1 class="page-title">Materi</h1>
+
+          <section class="filter-row" aria-label="Pencarian dan filter materi">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="7.5" />
+                <path d="m16.5 16.5 5 5" />
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Cari Judul Pertanyaan atau topik..."
+                aria-label="Cari judul atau topik"
+              />
+            </label>
+
+            <div class="dropdown-wrap" data-dropdown>
+              <button
+                class="filter-button level-button"
+                type="button"
+                aria-expanded="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m2 8 10-5 10 5-10 5L2 8Z" />
+                  <path d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6" />
+                </svg>
+                <span id="levelLabel">Pilih Jenjang</span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="dropdown-menu level-menu">
+                <button class="dropdown-option" type="button" data-value="SMP">
+                  <strong>SMP</strong><small>Kelas 7–9</small>
+                </button>
+                <button
+                  class="dropdown-option"
+                  type="button"
+                  data-value="SMA/SMK"
+                >
+                  <span
+                    ><strong>SMA/SMK</strong><small>Kelas 10–12</small></span
+                  >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap subject-wrap" data-dropdown>
+              <button
+                class="filter-button subject-button"
+                type="button"
+                aria-expanded="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3 5.5c3.2-1.6 6.2-1.5 9 0v15c-2.8-1.5-5.8-1.6-9 0v-15ZM21 5.5c-3.2-1.6-6.2-1.5-9 0v15c2.8-1.5 5.8-1.6 9 0v-15Z"
+                  />
+                </svg>
+                <span id="subjectLabel">Pilih Mata Pelajaran</span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="dropdown-menu subject-menu">
+                <button
+                  class="dropdown-option"
+                  type="button"
+                  data-value="Matematika"
+                >
+                  Matematika
+                </button>
+                <button
+                  class="dropdown-option"
+                  type="button"
+                  data-value="Kimia"
+                >
+                  Kimia
+                </button>
+                <button
+                  class="dropdown-option"
+                  type="button"
+                  data-value="Kewarganegaraan"
+                >
+                  Kewarganegaraan
+                </button>
+                <button
+                  class="dropdown-option"
+                  type="button"
+                  data-value="Pemrograman"
+                >
+                  Pemrograman
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="material-list"
+            id="materialList"
+            aria-label="Daftar materi"
+          >
+            <a
+              class="material-card"
+              href="detail-materi.html"
+              data-subject="Matematika"
+              data-level="SMA/SMK"
+            >
+              <span class="material-icon math-icon">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path
+                    d="M22 11v17M13.5 19.5h17M43 18h13M43 46h13M17 41l16 16M33 41 17 57M47.5 37v18M39 46h17"
+                  />
+                </svg>
+              </span>
+              <span class="material-info">
+                <strong>Integral Tentu: Cara Menghitung dan Contohnya</strong>
+                <span class="material-meta"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m2 8 10-5 10 5-10 5L2 8Z" />
+                    <path
+                      d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6"
+                    /></svg
+                  >Matematika <i>•</i> SMA</span
+                >
+              </span>
+            </a>
+
+            <article
+              class="material-card"
+              data-subject="Kimia"
+              data-level="SMA/SMK"
+            >
+              <span class="material-icon chemistry-icon">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path
+                    d="M22 9h20M27 9v20L11 54c-1.7 3 0 5 3 5h36c3 0 5-2 3-5L37 29V9M20 43h24M43 49l4-8 4 8 8 4-8 4-4 8-4-8-8-4 8-4Z"
+                  />
+                </svg>
+              </span>
+              <span class="material-info">
+                <strong>Reaksi Redoks: Pengertian dan Penerapannya</strong>
+                <span class="material-meta"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m2 8 10-5 10 5-10 5L2 8Z" />
+                    <path
+                      d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6"
+                    /></svg
+                  >Kimia <i>•</i> SMA</span
+                >
+              </span>
+            </article>
+
+            <article
+              class="material-card"
+              data-subject="Kewarganegaraan"
+              data-level="SMK"
+            >
+              <span class="material-icon globe-icon">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="27" />
+                  <path
+                    d="M14 16c5-3 10-2 12 2 2 4-1 7-4 9-3 2-8 1-10 6M26 6c7 3 11 7 10 12-1 4-5 5-8 8-2 2-2 7 2 9 3 2 6 1 8 4 2 3-1 8 2 12M51 17c-4 1-7 4-8 8-1 4 2 7 6 7M49 47c-3 1-5 3-7 7"
+                  />
+                </svg>
+              </span>
+              <span class="material-info">
+                <strong>Dinamika Wawasan Nusantara</strong>
+                <span class="material-meta"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m2 8 10-5 10 5-10 5L2 8Z" />
+                    <path
+                      d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6"
+                    /></svg
+                  >Kewarganegaraan <i>•</i> SMK</span
+                >
+              </span>
+            </article>
+
+            <article
+              class="material-card"
+              data-subject="Pemrograman"
+              data-level="SMK"
+            >
+              <span class="material-icon laptop-icon">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <rect x="9" y="12" width="46" height="34" rx="5" />
+                  <path d="M3 54h58" />
+                </svg>
+              </span>
+              <span class="material-info">
+                <strong>Struktur Data: Stack dan Queue</strong>
+                <span class="material-meta"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m2 8 10-5 10 5-10 5L2 8Z" />
+                    <path
+                      d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6"
+                    /></svg
+                  >Pemrograman <i>•</i> SMK</span
+                >
+              </span>
+            </article>
+            <p class="empty-state" id="emptyState">Materi tidak ditemukan.</p>
+          </section>
+
+          <nav class="pagination" aria-label="Halaman materi">
+            <button
+              class="page-button prev"
+              type="button"
+              aria-label="Halaman sebelumnya"
+            >
+              &lt;
+            </button>
+            <button
+              class="page-button current"
+              type="button"
+              aria-current="page"
+            >
+              1
+            </button>
+            <button class="page-button" type="button">2</button>
+            <button class="page-button" type="button">3</button>
+            <button class="page-button" type="button">4</button>
+            <button
+              class="page-button next"
+              type="button"
+              aria-label="Halaman berikutnya"
+            >
+              &gt;
+            </button>
+          </nav>
+        </div>
+      </main>
+    </div>
+    <script src="../js/materi.js"></script>
+  </body>
 </html>
