@@ -61,6 +61,10 @@ document.addEventListener("DOMContentLoaded", function () {
     targetBar.firstElementChild.style.width = persen + "%";
     document.getElementById("targetTeks").textContent =
       selesai + " dari " + target + " aktivitas";
+    const edu = hitungEduPoints(data);
+    document.getElementById("eduRingkas").textContent =
+      edu.poin + " EduPoints · Level " + edu.level + " · " +
+      (50 - edu.keLevel) + " poin lagi ke Level " + (edu.level + 1);
     document.getElementById("jumlahMateri").textContent = materi.length;
     document.getElementById("jumlahTanya").textContent = tanya.length;
     document.getElementById("jumlahJawab").textContent = jawab.length;

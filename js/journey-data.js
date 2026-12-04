@@ -36,3 +36,19 @@ function bacaPerjalanan() {
     answers: [isi("Cara menyetarakan persamaan reaksi kimia", "Kimia", 12)],
   };
 }
+
+// EduPoints: jawaban +2, jawaban ditandai membantu +10, naik level tiap 50 poin.
+// shortcut: tanpa backend tidak ada pengguna lain yang menandai "membantu", jadi angkanya contoh; ganti saat ada backend.
+function hitungEduPoints(data) {
+  const membantu = 5;
+  const poin = data.answers.length * 2 + membantu * 10;
+  return {
+    poin: poin,
+    level: Math.floor(poin / 50) + 1,
+    keLevel: poin % 50, // dari 50
+    badges: [
+      { nama: "Helpful Friend", syarat: "5 jawaban membantu", dapat: membantu >= 5 },
+      { nama: "Active Learner", syarat: "5 materi selesai", dapat: data.learned.length >= 5 },
+    ],
+  };
+}

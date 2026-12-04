@@ -75,6 +75,23 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   renderWeekly();
 
+  // EduPoints: level dan badge di kolom kiri profil
+  const edu = hitungEduPoints(data);
+  $('eduPoin').textContent = edu.poin;
+  $('eduLevel').textContent = 'Level ' + edu.level;
+  $('eduBar').setAttribute('aria-valuenow', String(edu.keLevel));
+  $('eduBar').firstElementChild.style.width = edu.keLevel * 2 + '%';
+  $('eduSisa').textContent = (50 - edu.keLevel) + ' poin lagi ke Level ' + (edu.level + 1);
+  edu.badges.forEach(function (badge) {
+    const li = el('li', 'edu-badge' + (badge.dapat ? '' : ' terkunci'));
+    li.appendChild(el('i', 'bi ' + (badge.dapat ? 'bi-award-fill' : 'bi-lock')));
+    const info = el('div');
+    info.appendChild(el('strong', '', badge.nama));
+    info.appendChild(el('small', '', (badge.dapat ? 'Diraih: ' : 'Terkunci: ') + badge.syarat));
+    li.appendChild(info);
+    $('eduBadges').appendChild(li);
+  });
+
   // Progress per mata pelajaran
   const subjects = new Set(Object.keys(CATALOG));
   learned.concat(questions, answers).forEach(function (x) { if (x.subject) subjects.add(x.subject); });
