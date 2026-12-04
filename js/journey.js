@@ -2,17 +2,15 @@
 document.addEventListener('DOMContentLoaded', function () {
   if (!document.getElementById('journey')) return;
 
-  const read = function (key) {
-    try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; }
-  };
   const $ = function (id) { return document.getElementById(id); };
 
   // shortcut: jumlah materi per mapel ditulis manual (samakan dengan materi.html), ganti bila materi sudah punya data sendiri
   const CATALOG = { Matematika: 1, Kimia: 1, Kewarganegaraan: 1, Pemrograman: 1 };
 
-  const learned = read('educonnectLearned');
-  const questions = read('educonnectQuestions');
-  const answers = read('educonnectAnswers');
+  const data = bacaPerjalanan();
+  const learned = data.learned;
+  const questions = data.questions;
+  const answers = data.answers;
 
   function el(tag, className, text) {
     const node = document.createElement(tag);

@@ -164,6 +164,45 @@
             </div>
           </section>
 
+          <section class="ringkasan-belajar mb-4" aria-labelledby="judulPerjalanan">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0 section-title" id="judulPerjalanan">Perjalanan Belajar</h5>
+              <a href="pages/profile.html#journey" class="link-semua">Lihat Detail &gt;</a>
+            </div>
+
+            <div class="d-flex justify-content-between small mb-2">
+              <span class="fw-semibold">Target Mingguan</span>
+              <span class="text-muted" id="targetTeks"></span>
+            </div>
+            <div class="progress mb-3" role="progressbar" id="targetBar" aria-label="Progress target mingguan" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar"></div>
+            </div>
+
+            <div class="row g-2 text-center">
+              <div class="col-4">
+                <div class="ringkasan-stat">
+                  <i class="bi bi-book" aria-hidden="true"></i>
+                  <strong id="jumlahMateri">0</strong>
+                  <span>Materi selesai</span>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="ringkasan-stat">
+                  <i class="bi bi-question-circle" aria-hidden="true"></i>
+                  <strong id="jumlahTanya">0</strong>
+                  <span>Pertanyaan</span>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="ringkasan-stat">
+                  <i class="bi bi-chat-left-text" aria-hidden="true"></i>
+                  <strong id="jumlahJawab">0</strong>
+                  <span>Jawaban</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section class="mb-4">
             <form
               class="search-container d-flex align-items-center bg-white border rounded-3 p-1"
@@ -235,45 +274,6 @@
                     <small class="text-muted">Kelas 10 - 12</small>
                   </div>
                 </a>
-              </div>
-            </div>
-          </section>
-
-          <section class="ringkasan-belajar mb-4" aria-labelledby="judulPerjalanan">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="fw-bold mb-0 section-title" id="judulPerjalanan">Perjalanan Belajar</h5>
-              <a href="pages/profile.html#journey" class="link-semua">Lihat Detail &gt;</a>
-            </div>
-
-            <div class="d-flex justify-content-between small mb-2">
-              <span class="fw-semibold">Target Mingguan</span>
-              <span class="text-muted" id="targetTeks"></span>
-            </div>
-            <div class="progress mb-3" role="progressbar" id="targetBar" aria-label="Progress target mingguan" aria-valuemin="0" aria-valuemax="100">
-              <div class="progress-bar"></div>
-            </div>
-
-            <div class="row g-2 text-center">
-              <div class="col-4">
-                <div class="ringkasan-stat">
-                  <i class="bi bi-book" aria-hidden="true"></i>
-                  <strong id="jumlahMateri">0</strong>
-                  <span>Materi selesai</span>
-                </div>
-              </div>
-              <div class="col-4">
-                <div class="ringkasan-stat">
-                  <i class="bi bi-question-circle" aria-hidden="true"></i>
-                  <strong id="jumlahTanya">0</strong>
-                  <span>Pertanyaan</span>
-                </div>
-              </div>
-              <div class="col-4">
-                <div class="ringkasan-stat">
-                  <i class="bi bi-chat-left-text" aria-hidden="true"></i>
-                  <strong id="jumlahJawab">0</strong>
-                  <span>Jawaban</span>
-                </div>
               </div>
             </div>
           </section>
@@ -440,6 +440,7 @@
     </a>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/journey-data.js"></script>
     <script src="js/script.js"></script>
   </body>
 </html>

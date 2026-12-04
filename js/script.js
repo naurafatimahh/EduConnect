@@ -39,16 +39,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const targetBar = document.getElementById("targetBar");
 
   if (targetBar) {
-    const baca = function (key) {
-      try {
-        return JSON.parse(localStorage.getItem(key)) || [];
-      } catch (e) {
-        return [];
-      }
-    };
-    const materi = baca("educonnectLearned");
-    const tanya = baca("educonnectQuestions");
-    const jawab = baca("educonnectAnswers");
+    const data = bacaPerjalanan();
+    const materi = data.learned;
+    const tanya = data.questions;
+    const jawab = data.answers;
 
     const now = new Date();
     const senin = new Date(
