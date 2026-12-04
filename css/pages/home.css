@@ -515,3 +515,39 @@
     transform: none;
   }
 }
+
+.banner-box {
+  position: relative;
+  overflow: hidden;
+}
+
+/* lingkaran hiasan di pojok banner */
+.banner-box::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -80px;
+  width: 260px;
+  height: 260px;
+  background: var(--color-primary-soft);
+  border-radius: 50%;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.banner-box > .row {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kartu-ilustrasi {
+    animation: melayang 4s ease-in-out infinite;
+  }
+}
+
+@keyframes melayang {
+  50% {
+    transform: translateY(-6px);
+  }
+}

@@ -34,6 +34,20 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // Sapaan pakai nama depan akun yang sedang masuk.
+  const namaSapaan = document.getElementById("namaSapaan");
+  if (namaSapaan) {
+    try {
+      const sesi = JSON.parse(
+        localStorage.getItem("educonnectSession") ||
+          sessionStorage.getItem("educonnectSession"),
+      );
+      if (sesi.fullName) {
+        namaSapaan.textContent = ", " + sesi.fullName.trim().split(/\s+/)[0];
+      }
+    } catch (e) {} // tanpa nama, sapaan tetap "Halo!"
+  }
+
   // Ringkasan Perjalanan Belajar di Beranda.
   // shortcut: hitungan minggu sama dengan journey.js, satukan kalau aturannya berubah.
   const targetBar = document.getElementById("targetBar");
