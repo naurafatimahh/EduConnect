@@ -1,0 +1,571 @@
+.pertanyaan-main {
+  display: block;
+}
+
+/* ==========================================================================
+   Breadcrumb
+   ========================================================================== */
+
+.materi-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.breadcrumb-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #0f172a;
+  text-decoration: none;
+  padding: 0;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.breadcrumb-back:hover {
+  background-color: #f1f5f9;
+  color: #1d68f5;
+}
+
+.breadcrumb-back svg {
+  width: 18px;
+  height: 18px;
+}
+
+.breadcrumb-link {
+  padding: 2px 4px;
+  color: #475569;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.breadcrumb-link:hover {
+  color: #1d68f5;
+  text-decoration: underline;
+}
+
+.breadcrumb-sep {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.breadcrumb-current {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   Header Ringkasan Mapel & Pencarian
+   ========================================================================== */
+
+.list-header-bar {
+  display: grid;
+  grid-template-columns: minmax(260px, 370px) 1fr;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.level-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  background-color: #f2f7ff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+}
+
+.summary-icon-box {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background-color: #dbeafe;
+  color: #1d68f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-icon-box svg {
+  width: 30px;
+  height: 30px;
+}
+
+.summary-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.summary-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.9rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #1d68f5;
+  box-shadow: 0 0 0 3px rgba(29, 104, 245, 0.12);
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.action-btn-primary {
+  background-color: #1d68f5;
+  color: #ffffff;
+}
+
+.action-btn-primary:hover {
+  background-color: #1554c9;
+  color: #ffffff;
+}
+
+.action-btn-soft {
+  background-color: #dbeafe;
+  color: #1d68f5;
+}
+
+.action-btn-soft:hover {
+  background-color: #bfdbfe;
+  color: #1554c9;
+}
+
+.action-btn-outline {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.action-btn-outline:hover {
+  border-color: #1d68f5;
+  color: #1d68f5;
+  background-color: #eaf2ff;
+}
+
+.action-btn-sm {
+  padding: 6px 16px;
+  font-size: 0.83rem;
+  border-radius: 7px;
+}
+
+.search-submit-btn {
+  padding: 12px 22px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Materi Pembelajaran Terkait (Dipindahkan dari materi.html)
+   ========================================================================== */
+
+.materials-panel {
+  margin-bottom: 24px;
+}
+
+.materials-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.materials-panel-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.material-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.material-card {
+  width: 100%;
+  text-decoration: none;
+  min-height: 88px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #334155;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.material-card[href]:hover {
+  border-color: #93c5fd;
+  background-color: #eff6ff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  color: #334155;
+}
+
+.material-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: #eaf2ff;
+  color: #1d68f5;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.material-icon svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.material-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.material-info > strong {
+  color: #0f172a;
+  font-size: 0.96rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.material-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #475569;
+  font-size: 0.84rem;
+}
+
+.material-meta svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #1d68f5;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.material-meta i {
+  font-style: normal;
+}
+
+.material-cta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1d68f5;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Toolbar & Daftar Pertanyaan
+   ========================================================================== */
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.list-count-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.question-list-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.question-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.question-row:last-child {
+  border-bottom: none;
+}
+
+.question-row:hover {
+  background-color: #eff6ff;
+}
+
+.question-row-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.avatar-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #dbeafe;
+  color: #1d68f5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.question-row-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.question-row-title {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.question-row:hover .question-row-title {
+  color: #1d68f5;
+}
+
+.question-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.q-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.q-badge-subject {
+  background-color: #dbeafe;
+  color: #1d68f5;
+}
+
+.q-badge-level {
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.q-badge-best {
+  background-color: #dcfce7;
+  color: #16a34a;
+  border: 1px solid #86efac;
+}
+
+.q-badge-best svg {
+  width: 13px;
+  height: 13px;
+}
+
+.question-row-right {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 12px;
+  background-color: #fafcff;
+}
+
+.empty-state h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.empty-state p {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+/* ==========================================================================
+   Pagination
+   ========================================================================== */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.page-btn {
+  min-width: 40px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: #1d68f5;
+  color: #1d68f5;
+}
+
+.page-btn.active {
+  background-color: #1d68f5;
+  border-color: #1d68f5;
+  color: #ffffff;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1024px) {
+  .list-header-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .pertanyaan-main {
+    padding: 20px 16px 80px;
+  }
+
+  .question-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .question-row-right {
+    padding-left: 52px;
+  }
+
+  .search-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

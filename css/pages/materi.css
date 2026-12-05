@@ -4,12 +4,192 @@
 }
 
 .page-title {
-  margin: 0 0 24px;
+  margin: 0 0 6px;
   color: #0f172a;
-  font-size: 1.55rem;
-  line-height: 1.35;
+  font-size: 1.75rem;
+  line-height: 1.3;
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
+
+/* ==========================================================================
+   Breadcrumb & Intro (materi.html)
+   ========================================================================== */
+
+.materi-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.breadcrumb-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #0f172a;
+  text-decoration: none;
+  padding: 0;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.breadcrumb-back:hover {
+  background-color: #f1f5f9;
+  color: #1d68f5;
+}
+
+.breadcrumb-back svg {
+  width: 18px;
+  height: 18px;
+}
+
+.breadcrumb-link {
+  padding: 2px 4px;
+  color: #475569;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.breadcrumb-link:hover {
+  color: #1d68f5;
+  text-decoration: underline;
+}
+
+.breadcrumb-sep {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.breadcrumb-current {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.category-intro {
+  margin-bottom: 24px;
+}
+
+.category-intro-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #475569;
+  max-width: 560px;
+}
+
+/* ==========================================================================
+   Level Cards Grid (SMP & SMA/K di materi.html)
+   ========================================================================== */
+
+.level-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.level-choice-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  background-color: #f4f8ff;
+  border: 1.5px solid #bdd7ff;
+  border-radius: 12px;
+  text-decoration: none;
+  text-align: left;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.level-choice-card:hover {
+  transform: translateY(-2px);
+  border-color: #1d68f5;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.level-choice-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.summary-icon-box {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background-color: #dbeafe;
+  color: #1d68f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-icon-box svg {
+  width: 30px;
+  height: 30px;
+}
+
+.level-choice-meta {
+  min-width: 0;
+}
+
+.level-choice-meta h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.level-choice-meta .level-grade {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.level-choice-meta .level-subjects-preview {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.level-choice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 22px;
+  border-radius: 7px;
+  background-color: #1d68f5;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.level-choice-card:hover .level-choice-btn {
+  background-color: #1554c9;
+}
+
+/* ==========================================================================
+   Filter Row, Material Card & Pagination (Dipakai bersama oleh forum.html)
+   ========================================================================== */
 
 .filter-row {
   display: flex;
@@ -281,6 +461,10 @@
   color: #fff;
 }
 
+/* ==========================================================================
+   Detail Materi (detail-materi.html)
+   ========================================================================== */
+
 .detail-title {
   margin: 0 0 24px;
   color: #0f172a;
@@ -539,6 +723,14 @@
   .list-main,
   .detail-main {
     padding: 20px 16px 80px;
+  }
+
+  .level-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .level-choice-card {
+    flex-wrap: wrap;
   }
 
   .filter-row {
