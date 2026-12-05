@@ -449,6 +449,7 @@
   font-weight: 700;
 }
 
+
 .edu-progress {
   --bs-progress-bar-bg: var(--color-primary);
   --bs-progress-bg: var(--color-surface-muted);
