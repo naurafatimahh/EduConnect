@@ -47,8 +47,8 @@ function hitungEduPoints(data) {
     level: Math.floor(poin / 50) + 1,
     keLevel: poin % 50, // dari 50
     badges: [
-      { nama: "Helpful Friend", syarat: "5 jawaban membantu", dapat: membantu >= 5 },
-      { nama: "Active Learner", syarat: "5 materi selesai", dapat: data.learned.length >= 5 },
+      { nama: "Helpful Friend", syarat: "5 jawaban membantu", dapat: membantu >= 5, jumlah: membantu, target: 5 },
+      { nama: "Active Learner", syarat: "5 materi selesai", dapat: data.learned.length >= 5, jumlah: data.learned.length, target: 5 },
     ],
   };
 }

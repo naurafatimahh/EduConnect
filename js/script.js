@@ -76,6 +76,51 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("targetTeks").textContent =
       selesai + " dari " + target + " aktivitas";
     const edu = hitungEduPoints(data);
+    // Badge: isi hanya dari konstanta di journey-data.js, jadi aman lewat innerHTML.
+    const ikon = {
+      "Helpful Friend": "bi-hand-thumbs-up-fill",
+      "Active Learner": "bi-lightning-charge-fill",
+    };
+    document.getElementById("badgeHitung").textContent =
+      edu.badges.filter(function (b) {
+        return b.dapat;
+      }).length +
+      " dari " +
+      edu.badges.length +
+      " diraih";
+    document.getElementById("daftarBadge").innerHTML = edu.badges
+      .map(function (b) {
+        const jumlah = Math.min(b.jumlah, b.target);
+        return (
+          '<li class="col-12 col-md-6"><div class="badge-kartu' +
+          (b.dapat ? "" : " terkunci") +
+          '"><span class="badge-medali" aria-hidden="true"><i class="bi ' +
+          (ikon[b.nama] || "bi-award-fill") +
+          '"></i></span><div class="flex-grow-1"><strong>' +
+          b.nama +
+          "</strong><small>" +
+          b.syarat +
+          "</small>" +
+          (b.dapat
+            ? '<span class="badge-status"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Diraih</span>'
+            : '<progress max="' +
+              b.target +
+              '" value="' +
+              jumlah +
+              '" aria-label="Progress ' +
+              b.nama +
+              '"></progress><span class="badge-status"><i class="bi bi-lock-fill" aria-hidden="true"></i> ' +
+              jumlah +
+              " dari " +
+              b.target +
+              ", " +
+              (b.target - jumlah) +
+              " lagi!</span>") +
+          "</div></div></li>"
+        );
+      })
+      .join("");
+
     document.getElementById("eduLevelHome").textContent = edu.level;
     document.getElementById("eduPoinHome").textContent = edu.poin;
     document.getElementById("eduSisaHome").textContent =
