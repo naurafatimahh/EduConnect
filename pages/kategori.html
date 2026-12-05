@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kategori Mata Pelajaran | EduConnect</title>
+    <script src="../js/auth-guard.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="../css/components/common.css" />
+    <link rel="stylesheet" href="../css/pages/kategori.css" />
+  </head>
+  <body data-page="kategori">
+    <header class="topbar sticky-top">
+      <div
+        class="topbar-inner d-flex align-items-center justify-content-between px-4"
+      >
+        <a
+          href="../index.html"
+          class="d-flex align-items-center gap-2 text-decoration-none logo-link"
+          aria-label="EduConnect, kembali ke Beranda"
+        >
+          <div class="logo-box">
+            <i class="bi bi-mortarboard-fill text-white"></i>
+          </div>
+          <span class="logo-text">EduConnect</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-3">
+          <a
+            href="#"
+            class="nav-icon-btn"
+            title="Notifikasi"
+            aria-label="Notifikasi"
+          >
+            <i class="bi bi-bell"></i>
+          </a>
+
+          <div class="dropdown">
+            <a
+              href="profile.html"
+              class="profile-circle dropdown-toggle text-decoration-none"
+              id="profileDropdown"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              title="Akun Pengguna"
+            >
+              <i class="bi bi-person"></i>
+            </a>
+
+            <ul
+              class="dropdown-menu dropdown-menu-end shadow-sm border-0 py-2"
+              aria-labelledby="profileDropdown"
+            >
+              <li>
+                <h6 class="dropdown-header text-muted">Akun EduConnect</h6>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item d-flex align-items-center gap-2 py-2"
+                  href="login.html"
+                  ><i class="bi bi-box-arrow-in-right text-primary"></i>
+                  Masuk</a
+                >
+              </li>
+              <li>
+                <a
+                  class="dropdown-item d-flex align-items-center gap-2 py-2"
+                  href="signup.html"
+                  ><i class="bi bi-person-plus text-primary"></i> Daftar Akun</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-body">
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <ul class="nav flex-column gap-2">
+            <li class="nav-item">
+              <a class="nav-link menu-item" href="../index.html"
+                ><i class="bi bi-house-door"></i><span>Beranda</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link menu-item active"
+                href="materi.html"
+                aria-current="page"
+                ><i class="bi bi-book-fill"></i><span>Materi</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link menu-item" href="forum.html"
+                ><i class="bi bi-chat-left-text"></i><span>Forum</span></a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link menu-item" href="profile.html"
+                ><i class="bi bi-person"></i><span>Profil</span></a
+              >
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content kategori-main">
+        <div id="kategoriApp" class="content-container"></div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/kategori.js"></script>
+  </body>
+</html>

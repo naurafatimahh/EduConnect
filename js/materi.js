@@ -1,4 +1,29 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const isMateriHubPage = document.body.dataset.page === "materi";
+  const params = new URLSearchParams(window.location.search);
+
+  if (isMateriHubPage) {
+    const jenjangParam = params.get("jenjang");
+    const queryParam = params.get("q");
+    if (jenjangParam) {
+      const normalized =
+        jenjangParam === "SMA/SMK" || jenjangParam === "SMA/K"
+          ? "SMA/K"
+          : "SMP";
+      window.location.replace(
+        `kategori.html?jenjang=${encodeURIComponent(normalized)}`,
+      );
+      return;
+    }
+    if (queryParam) {
+      window.location.replace(
+        `pertanyaan.html?q=${encodeURIComponent(queryParam)}`,
+      );
+      return;
+    }
+  }
+
+  // Logika dropdown filter (digunakan juga oleh forum.html & forum-filter.js)
   document.querySelectorAll("[data-dropdown]").forEach((dropdown) => {
     const trigger = dropdown.querySelector(".filter-button");
     const menu = dropdown.querySelector(".dropdown-menu");
@@ -50,9 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  const jenjangDipilih = new URLSearchParams(window.location.search).get(
-    "jenjang",
-  );
+  const jenjangDipilih = params.get("jenjang");
   const levelLabel = document.getElementById("levelLabel");
   if (
     levelLabel &&
@@ -71,8 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const searchInput = document.getElementById("searchInput");
   if (searchInput) {
-    const initialQuery =
-      new URLSearchParams(window.location.search).get("q") || "";
+    const initialQuery = params.get("q") || "";
     searchInput.value = initialQuery;
     searchInput.addEventListener("input", filterMaterials);
     if (initialQuery) filterMaterials();
@@ -128,6 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Handler tombol detail-materi.html (simpan & selesai)
   const completeButton = document.getElementById("completeLesson");
   if (completeButton) {
     const key = "educonnectLearned";

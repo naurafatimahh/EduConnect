@@ -1,0 +1,389 @@
+.kategori-main {
+  display: block;
+}
+
+/* ==========================================================================
+   Breadcrumb Navigation
+   ========================================================================== */
+
+.materi-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.breadcrumb-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #0f172a;
+  text-decoration: none;
+  padding: 0;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.breadcrumb-back:hover {
+  background-color: #f1f5f9;
+  color: #1d68f5;
+}
+
+.breadcrumb-back svg {
+  width: 18px;
+  height: 18px;
+}
+
+.breadcrumb-link {
+  padding: 2px 4px;
+  color: #475569;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.breadcrumb-link:hover {
+  color: #1d68f5;
+  text-decoration: underline;
+}
+
+.breadcrumb-sep {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.breadcrumb-current {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   Category Hero (Ringkasan Jenjang + Intro)
+   ========================================================================== */
+
+.category-hero {
+  display: grid;
+  grid-template-columns: minmax(280px, 370px) 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.level-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  background-color: #f2f7ff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+}
+
+.summary-icon-box {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background-color: #dbeafe;
+  color: #1d68f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-icon-box svg {
+  width: 30px;
+  height: 30px;
+}
+
+.summary-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.summary-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.category-intro h1 {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.category-intro p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+  max-width: 440px;
+}
+
+/* ==========================================================================
+   Subject Cards Grid + Scrollable Vocational Dropdown (24 Jurusan)
+   ========================================================================== */
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+@media (min-width: 1025px) {
+  .subject-grid > .subject-card-wrapper:nth-child(4) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .subject-grid > .subject-card-wrapper:nth-child(5) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .subject-grid > .subject-card-wrapper:nth-child(6) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .subject-grid > .subject-card-wrapper:nth-child(7) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+.subject-card-wrapper {
+  position: relative;
+}
+
+.subject-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  min-height: 98px;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.subject-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.subject-card.is-open {
+  border-color: #1d68f5;
+  box-shadow: 0 0 0 3px rgba(29, 104, 245, 0.12);
+}
+
+.subject-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  background-color: #dbeafe;
+  color: #1d68f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.subject-icon-box svg {
+  width: 32px;
+  height: 32px;
+}
+
+.subject-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.subject-card-title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.subject-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 22px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background-color: #1d68f5;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.subject-btn:hover {
+  background-color: #1554c9;
+  color: #ffffff;
+}
+
+.kejuruan-trigger svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+
+.subject-card.is-open .kejuruan-trigger svg {
+  transform: rotate(180deg);
+}
+
+.kejuruan-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+  box-shadow:
+    0 12px 32px rgba(29, 104, 245, 0.12),
+    0 4px 12px rgba(15, 23, 42, 0.08);
+  z-index: 50;
+  padding: 10px 8px;
+}
+
+.kejuruan-dropdown[hidden] {
+  display: none;
+}
+
+.kejuruan-search-wrap {
+  padding: 0 6px 8px;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 6px;
+}
+
+.kejuruan-filter-input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #0f172a;
+  background-color: #f1f5f9;
+}
+
+.kejuruan-filter-input:focus {
+  outline: none;
+  border-color: #1d68f5;
+  background-color: #ffffff;
+}
+
+.kejuruan-scroll-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 4px;
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.kejuruan-scroll-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kejuruan-scroll-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kejuruan-scroll-list::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.kejuruan-scroll-list::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+.kejuruan-option {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #0f172a;
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.kejuruan-option:hover,
+.kejuruan-option.is-highlighted {
+  background-color: #dbeafe;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.kejuruan-empty {
+  padding: 14px 12px;
+  font-size: 0.82rem;
+  color: #64748b;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .subject-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .category-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .kategori-main {
+    padding: 20px 16px 80px;
+  }
+
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kejuruan-dropdown {
+    position: static;
+    margin-top: 10px;
+  }
+}
