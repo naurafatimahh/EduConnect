@@ -93,14 +93,26 @@
 
     <main class="main-content detail-main">
       <div class="content-container">
-      <h1 class="detail-title">Integral Tentu: Cara Menghitung dan Contohnya</h1>
+      <nav class="materi-breadcrumb" id="detailBreadcrumb" aria-label="Breadcrumb">
+        <a href="materi.html" class="breadcrumb-back" aria-label="Kembali ke Materi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </a>
+        <a href="materi.html" class="breadcrumb-link">Materi &amp; Pertanyaan</a>
+        <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+        <span class="breadcrumb-current">Integral Tentu: Cara Menghitung dan Contohnya</span>
+      </nav>
+
+      <h1 class="detail-title" id="detailTitle">Integral Tentu: Cara Menghitung dan Contohnya</h1>
 
       <div class="detail-layout">
         <section class="lesson-column">
-          <div class="video-frame" aria-label="Pratinjau video materi Integral Tentu">
+          <div class="video-frame" id="detailVideoFrame" aria-label="Pratinjau video materi Integral Tentu">
             <img class="video-poster" src="../assets/images/integral-thumbnail.jpg" alt="Papan tulis dengan judul Integral Tentu dan rumus integral" />
             <div class="video-controls" aria-hidden="true">
-              <span class="video-time">0:00 / 15:32</span>
+              <span class="video-time" id="detailVideoTime">0:00 / 15:32</span>
               <span class="video-progress"><i></i></span>
               <span class="cc-control">CC</span>
               <svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
@@ -110,7 +122,7 @@
 
           <article class="about-card">
             <h2>Tentang Pembelajaran Ini</h2>
-            <p>Pada materi ini, kita akan mempelajari konsep integral tentu, mulai dari pengertian, rumus dasar, hingga cara menghitungnya melalui contoh soal yang mudah dipahami. Materi ini penting untuk memahami penerapan integral dalam berbagai bidang, seperti fisika, ekonomi, dan teknik.</p>
+            <p id="detailAbout">Pada materi ini, kita akan mempelajari konsep integral tentu, mulai dari pengertian, rumus dasar, hingga cara menghitungnya melalui contoh soal yang mudah dipahami. Materi ini penting untuk memahami penerapan integral dalam berbagai bidang, seperti fisika, ekonomi, dan teknik.</p>
           </article>
         </section>
 
@@ -121,22 +133,26 @@
               Informasi Materi
             </h2>
             <div class="info-row">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.2-1.6 6.2-1.5 9 0v15c-2.8-1.5-5.8-1.6-9 0v-15ZM21 5.5c-3.2-1.6-6.2-1.5-9 0v15c2.8-1.5 5.8-1.6 9 0v-15Z"/></svg>
+              <div><span>Mata Pelajaran</span><strong id="detailSubject">Matematika</strong></div>
+            </div>
+            <div class="info-row">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10.2v5.1c3.7 2.5 8.3 2.5 12 0v-5.1M22 8v6"/></svg>
-              <div><span>Jenjang</span><strong>SMA/SMK</strong></div>
+              <div><span>Jenjang</span><strong id="detailJenjang">SMA/SMK</strong></div>
             </div>
             <div class="info-row">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              <div><span>Durasi</span><strong>45 menit</strong></div>
+              <div><span>Durasi</span><strong id="detailDuration">45 menit</strong></div>
             </div>
             <div class="info-row">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9h5v12M9.5 21V3h5v18M16 21v-9h5v9M2 21h20"/></svg>
-              <div><span>Tingkat Kesulitan</span><strong class="difficulty">Menengah</strong></div>
+              <div><span>Tingkat Kesulitan</span><strong class="difficulty" id="detailDifficulty">Menengah</strong></div>
             </div>
             <div class="info-row teacher-row">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1.5A4.5 4.5 0 0 1 8.5 15h7a4.5 4.5 0 0 1 4.5 4.5V21"/></svg>
-              <div><span>Pengajar</span><strong>Dr. Sari Dewi, M.Sc.</strong></div>
+              <div><span>Pengajar</span><strong id="detailTeacher">Dr. Sari Dewi, M.Sc.</strong></div>
             </div>
-            <button class="save-button" type="button" id="saveLesson">
+            <button class="save-button" type="button" id="saveLesson" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>
               <span>Simpan Materi</span>
             </button>
@@ -148,7 +164,7 @@
 
           <section class="goals-card">
             <h2>Tujuan Pembelajaran</h2>
-            <ul>
+            <ul id="detailGoals">
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span>Memahami konsep integral tertentu</span></li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span>Menguasai rumus dan teknik perhitungannya</span></li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span>Mampu menyelesaikan soal berkaitan dengan integral tentu</span></li>
@@ -160,6 +176,7 @@
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/materi-data.js"></script>
   <script src="../js/materi.js"></script>
 </body>
 </html>
