@@ -2,61 +2,154 @@
     'use strict';
 
     var USERS_KEY = 'educonnectUsers';
-    var SESSION_KEY = 'educonnectSession';
-    var PROFILE_KEY = 'educonnectFigmaProfile';
+    var CURRENT_USER_KEY = 'educonnectCurrentUser';
+    var LEGACY_SESSION_KEY = 'educonnectSession';
     var HOME_URL = '../index.html';
 
-    function readJSON(storage, key, fallback) {
+    function createId(users) {
+        var id;
+        do {
+            id = 'user-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+        } while (users.some(function (user) { return user.id === id; }));
+        return id;
+    }
+
+    function readAccounts() {
         try {
-            var raw = storage.getItem(key);
-            return raw ? JSON.parse(raw) : fallback;
+            var raw = localStorage.getItem(USERS_KEY);
+            var users = raw ? JSON.parse(raw) : [];
+            var changed = false;
+            if (!Array.isArray(users)) {
+                return { users: null, error: 'Data akun rusak. Hapus data situs atau coba lagi.' };
+            }
+
+            var usedIds = {};
+            users.forEach(function (user) {
+                if (!user || typeof user !== 'object' || typeof user.email !== 'string' ||
+                    typeof user.password !== 'string') {
+                    throw new Error('Invalid account data');
+                }
+                if (!user.id || usedIds[user.id]) {
+                    user.id = createId(users);
+                    changed = true;
+                }
+                usedIds[user.id] = true;
+                var normalizedEmail = user.email.trim().toLowerCase();
+                if (user.email !== normalizedEmail) changed = true;
+                user.email = normalizedEmail;
+                if (!user.fullName && user.name) {
+                    user.fullName = user.name;
+                    changed = true;
+                }
+                if (!user.fullName) {
+                    throw new Error('Missing account name');
+                }
+                if (user.name !== user.fullName) {
+                    user.name = user.fullName;
+                    changed = true;
+                }
+                if (!user.username) {
+                    user.username = user.email.split('@')[0];
+                    changed = true;
+                }
+                if (user.level === 'smp') {
+                    user.level = 'SMP';
+                    changed = true;
+                } else if (user.level === 'sma_smk') {
+                    user.level = 'SMA/SMK';
+                    changed = true;
+                }
+                ['schoolClass', 'school', 'bio', 'photo'].forEach(function (field) {
+                    if (typeof user[field] !== 'string') {
+                        user[field] = '';
+                        changed = true;
+                    }
+                });
+                if (!user.createdAt) {
+                    user.createdAt = Date.now();
+                    changed = true;
+                }
+            });
+
+            var legacyProfile = null;
+            try {
+                legacyProfile = JSON.parse(localStorage.getItem('educonnectFigmaProfile') || 'null');
+            } catch (e) {
+                legacyProfile = null;
+            }
+            if (legacyProfile && typeof legacyProfile.email === 'string') {
+                var matchingUser = users.filter(function (user) {
+                    return user.email === legacyProfile.email.trim().toLowerCase();
+                })[0];
+                if (matchingUser) {
+                    ['username', 'schoolClass', 'school', 'bio', 'photo'].forEach(function (field) {
+                        if (!matchingUser[field] && typeof legacyProfile[field] === 'string' &&
+                            legacyProfile[field]) {
+                            matchingUser[field] = legacyProfile[field];
+                            changed = true;
+                        }
+                    });
+                    if (!matchingUser.level && legacyProfile.level) {
+                        matchingUser.level = legacyProfile.level;
+                        changed = true;
+                    }
+                }
+            }
+
+            if (changed) localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            return { users: users, error: null };
         } catch (e) {
-            return fallback;
+            return { users: null, error: 'Data akun tidak dapat dibaca atau disimpan.' };
         }
     }
 
-    function getUsers() {
-        return readJSON(localStorage, USERS_KEY, []);
+    function saveAccounts(users) {
+        try {
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            return true;
+        } catch (e) {
+            return false;
+        }
     }
 
-    function saveUsers(users) {
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    function getCurrentUserId() {
+        try {
+            return localStorage.getItem(CURRENT_USER_KEY) || '';
+        } catch (e) {
+            return '';
+        }
     }
 
-    function getSession() {
-        return readJSON(localStorage, SESSION_KEY, null) || readJSON(sessionStorage, SESSION_KEY, null);
+    function getCurrentUser() {
+        var result = readAccounts();
+        if (!result.users) return null;
+        var id = getCurrentUserId();
+        return result.users.filter(function (user) { return user.id === id; })[0] || null;
     }
 
-    function startSession(user, remember) {
-        localStorage.removeItem(SESSION_KEY);
-        sessionStorage.removeItem(SESSION_KEY);
-        var data = JSON.stringify({
-            email: user.email,
-            fullName: user.fullName,
-            level: user.level,
-            at: Date.now()
-        });
-        (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, data);
+    function setCurrentUser(id) {
+        try {
+            localStorage.setItem(CURRENT_USER_KEY, id);
+            localStorage.removeItem(LEGACY_SESSION_KEY);
+            sessionStorage.removeItem(LEGACY_SESSION_KEY);
+            return true;
+        } catch (e) {
+            return false;
+        }
     }
 
     function levelLabel(level) {
         return level === 'smp' ? 'SMP' : 'SMA/SMK';
     }
 
-    function syncProfile(user) {
-        var current = readJSON(localStorage, PROFILE_KEY, null);
-        if (current && current.email === user.email) return;
-        localStorage.setItem(PROFILE_KEY, JSON.stringify({
-            fullName: user.fullName,
-            username: user.email.split('@')[0],
-            email: user.email,
-            level: levelLabel(user.level),
-            schoolClass: '',
-            school: '',
-            bio: '',
-            photo: ''
-        }));
-    }
+    window.EduConnectAuth = {
+        readAccounts: readAccounts,
+        saveAccounts: saveAccounts,
+        getCurrentUser: getCurrentUser,
+        getCurrentUserId: getCurrentUserId,
+        setCurrentUser: setCurrentUser,
+        getAccountStorageKey: function (key, id) { return key + ':' + id; }
+    };
 
     var alertBox = document.getElementById('authAlert');
 
@@ -93,7 +186,8 @@
         window.location.href = HOME_URL;
     }
 
-    if (getSession()) {
+    if ((document.getElementById('loginForm') || document.getElementById('signupForm')) &&
+        getCurrentUser()) {
         window.location.replace(HOME_URL);
         return;
     }
@@ -143,7 +237,12 @@
                 return;
             }
 
-            var user = getUsers().filter(function (u) { return u.email === email; })[0];
+            var accounts = readAccounts();
+            if (!accounts.users) {
+                showAlert('error', accounts.error);
+                return;
+            }
+            var user = accounts.users.filter(function (u) { return u.email === email; })[0];
             if (!user) {
                 setInvalid(loginEmail, true);
                 showAlert('error', 'Akun dengan email ini belum terdaftar. Silakan daftar dulu.');
@@ -155,8 +254,10 @@
                 return;
             }
 
-            startSession(user, rememberMe.checked);
-            syncProfile(user);
+            if (!setCurrentUser(user.id)) {
+                showAlert('error', 'Sesi masuk tidak dapat disimpan di browser ini.');
+                return;
+            }
             setLoading(loginBtn, true, 'Masuk');
             showAlert('success', 'Berhasil masuk! Mengarahkan ke dashboard...');
             setTimeout(goHome, 700);
@@ -232,7 +333,12 @@
                 return;
             }
 
-            var users = getUsers();
+            var accounts = readAccounts();
+            if (!accounts.users) {
+                showAlert('error', accounts.error);
+                return;
+            }
+            var users = accounts.users;
             var exists = users.some(function (u) { return u.email === email; });
             if (exists) {
                 setInvalid(signupEmail, true);
@@ -240,12 +346,29 @@
                 return;
             }
 
-            var user = { fullName: fullName, email: email, level: level, password: password };
+            var user = {
+                id: createId(users),
+                fullName: fullName,
+                name: fullName,
+                email: email,
+                level: levelLabel(level),
+                password: password,
+                username: email.split('@')[0],
+                schoolClass: '',
+                school: '',
+                bio: '',
+                photo: '',
+                createdAt: Date.now()
+            };
             users.push(user);
-            saveUsers(users);
-
-            startSession(user, true);
-            syncProfile(user);
+            if (!saveAccounts(users)) {
+                showAlert('error', 'Akun gagal disimpan. Periksa penyimpanan browser lalu coba lagi.');
+                return;
+            }
+            if (!setCurrentUser(user.id)) {
+                showAlert('error', 'Akun tersimpan, tetapi sesi masuk gagal disimpan. Silakan masuk.');
+                return;
+            }
             setLoading(signupBtn, true, 'Daftar');
             showAlert('success', 'Akun berhasil dibuat! Mengarahkan ke dashboard...');
             setTimeout(goHome, 800);
