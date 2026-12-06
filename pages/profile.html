@@ -101,13 +101,13 @@
           <div class="profile-left">
             <section class="profile-summary panel-card">
               <div class="profile-photo" id="profilePhoto">
-                <img src="../assets/images/image.png" alt="Foto Profil Naura">
+                <img src="../assets/images/image.png" alt="Foto profil akun">
               </div>
-              <h2 id="profileName">Naura</h2>
-              <p class="profile-username" id="profileUsername">@naurafatimah</p>
+              <h2 id="profileName">Profil akun</h2>
+              <p class="profile-username" id="profileUsername">@username</p>
               <div class="profile-pills">
-                <span id="profileLevel">SMA/SMK</span>
-                <span id="profileClass">Kelas 11</span>
+                <span id="profileLevel">-</span>
+                <span id="profileClass">-</span>
               </div>
               <a href="edit-profile.html" class="profile-edit-button"><i class="bi bi-pencil me-1"></i>Edit Profil</a>
             </section>
@@ -122,16 +122,17 @@
 
             <section class="profile-info panel-card">
               <h2>Informasi dasar</h2>
-              <div class="profile-info-row"><span>Email</span><strong id="profileEmail">naurff@gmail.com</strong></div>
-              <div class="profile-info-row"><span>Sekolah</span><strong id="profileSchool">SMK Yadika 12</strong></div>
-              <div class="profile-info-row"><span>Bergabung</span><strong>Januari 2026</strong></div>
+              <div class="profile-info-row"><span>Email</span><strong id="profileEmail">-</strong></div>
+              <div class="profile-info-row"><span>Sekolah</span><strong id="profileSchool">-</strong></div>
+              <div class="profile-info-row"><span>Bio</span><strong id="profileBio">-</strong></div>
+              <div class="profile-info-row"><span>Bergabung</span><strong id="profileJoined">-</strong></div>
             </section>
           </div>
 
           <div class="profile-right">
             <div class="profile-stats">
-              <section class="stat-card panel-card"><h2>Pertanyaan diajukan</h2><strong>12</strong></section>
-              <section class="stat-card panel-card"><h2>Jawaban diberikan</h2><strong>20</strong></section>
+              <section class="stat-card panel-card"><h2>Pertanyaan diajukan</h2><strong id="profileQuestionCount">0</strong></section>
+              <section class="stat-card panel-card"><h2>Jawaban diberikan</h2><strong id="profileAnswerCount">0</strong></section>
               <section class="stat-card panel-card"><h2>EduPoints</h2><strong id="eduPoin">0</strong></section>
             </div>
 
@@ -157,42 +158,16 @@
 
        
         <div class="profile-tab-content active" id="questions">
-            <article class="profile-question">
-                <h3>Bagaimana cara menyelesaikan persamaan kuadrat?</h3>
-                <div>
-                    <span>Matematika</span>
-                    <span>SMA/SMK</span>
-                </div>
-            </article>
-
-            <article class="profile-question">
-                <h3>Apa perbedaan teks eksposisi dan argumentasi?</h3>
-                <div>
-                    <span>Bahasa Indonesia</span>
-                    <span>SMP</span>
-                </div>
-            </article>
+            <p class="journey-note">Belum ada pertanyaan yang tercatat untuk akun ini.</p>
         </div>
 
       
         <div class="profile-tab-content" id="answers">
-            <article class="profile-question">
-                <h3>Bagaimana cara mengerjakan soal IPA?</h3>
-                <div>
-                    <span>IPA</span>
-                    <span>Jawaban diberikan</span>
-                </div>
-            </article>
+            <p class="journey-note">Belum ada jawaban yang tercatat untuk akun ini.</p>
         </div>
       
         <div class="profile-tab-content" id="saved">
-            <article class="profile-question">
-                <h3>Materi sistem pencernaan manusia</h3>
-                <div>
-                    <span>Biologi</span>
-                    <span>Tersimpan</span>
-                </div>
-            </article>
+            <div id="savedMaterialsList"></div>
         </div>
 
         <div class="profile-tab-content" id="journey">
@@ -235,6 +210,8 @@
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/materi-data.js"></script>
   <script src="../js/profile.js"></script>
   <script src="../js/journey-data.js"></script>
   <script src="../js/journey.js"></script>

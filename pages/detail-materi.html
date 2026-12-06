@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../css/components/common.css" />
   <link rel="stylesheet" href="../css/pages/materi.css" />
+  <link rel="stylesheet" href="../css/pages/diskusi-materi.css" />
 </head>
 <body>
   <header class="topbar sticky-top">
@@ -124,6 +125,39 @@
             <h2>Tentang Pembelajaran Ini</h2>
             <p id="detailAbout">Pada materi ini, kita akan mempelajari konsep integral tentu, mulai dari pengertian, rumus dasar, hingga cara menghitungnya melalui contoh soal yang mudah dipahami. Materi ini penting untuk memahami penerapan integral dalam berbagai bidang, seperti fisika, ekonomi, dan teknik.</p>
           </article>
+
+          <section class="discussion-card" aria-labelledby="discussionTitle">
+            <div class="discussion-heading">
+              <div>
+                <h2 id="discussionTitle">Diskusi Materi</h2>
+                <p>Bagikan pemahaman atau tanyakan hal yang masih ingin kamu pelajari.</p>
+              </div>
+              <span class="discussion-count" id="discussionCount">0 komentar</span>
+            </div>
+
+            <form class="discussion-form" id="discussionForm">
+              <div class="discussion-compose">
+                <span class="discussion-avatar discussion-avatar-current" id="discussionCurrentAvatar" aria-hidden="true">PE</span>
+                <div class="discussion-compose-body">
+                  <label class="discussion-current-name" id="discussionCurrentName" for="discussionInput">Pengguna EduConnect</label>
+                  <textarea id="discussionInput" name="comment" rows="3" maxlength="1000" placeholder="Tulis komentar..." required></textarea>
+                </div>
+              </div>
+              <div class="discussion-form-footer">
+                <p class="discussion-status" id="discussionStatus" aria-live="polite"></p>
+                <button class="discussion-submit" type="submit">
+                  <i class="bi bi-send-fill" aria-hidden="true"></i>
+                  <span>Kirim</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="discussion-empty" id="discussionEmpty" hidden>
+              <i class="bi bi-chat-square-text" aria-hidden="true"></i>
+              <p>Belum ada komentar. Jadilah yang pertama memulai diskusi!</p>
+            </div>
+            <div class="discussion-list" id="discussionList" aria-live="polite"></div>
+          </section>
         </section>
 
         <aside class="lesson-sidebar">
@@ -178,5 +212,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/materi-data.js"></script>
   <script src="../js/materi.js"></script>
+  <script src="../js/diskusi-materi.js"></script>
 </body>
 </html>

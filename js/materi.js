@@ -303,12 +303,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (saveButton) {
-    const saveKey = "educonnectSavedMaterials";
+    let accountId = "anonymous";
+    try {
+      accountId = localStorage.getItem("educonnectCurrentUser") || accountId;
+    } catch (error) {
+      accountId = "anonymous";
+    }
+    const saveKey = `educonnectSavedMaterials:${accountId}`;
     const materialId = saveButton.dataset.id || "integral-tentu";
+    const saveStatus = document.createElement("span");
+    saveStatus.className = "small text-danger d-block text-center mt-2";
+    saveStatus.setAttribute("role", "status");
+    saveButton.parentElement.appendChild(saveStatus);
     const readSaved = () => {
       try {
-        return JSON.parse(localStorage.getItem(saveKey) || "[]");
-      } catch (e) {
+        const saved = JSON.parse(localStorage.getItem(saveKey) || "[]");
+        if (!Array.isArray(saved)) throw new Error("Invalid saved materials");
+        return saved;
+      } catch (error) {
+        saveStatus.textContent = "Daftar materi tersimpan tidak dapat dibaca.";
         return [];
       }
     };
@@ -327,7 +340,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const isSaved = !savedIds.includes(materialId);
       savedIds = savedIds.filter((item) => item !== materialId);
       if (isSaved) savedIds.unshift(materialId);
-      localStorage.setItem(saveKey, JSON.stringify(savedIds));
+      try {
+        localStorage.setItem(saveKey, JSON.stringify(savedIds));
+        saveStatus.textContent = "";
+      } catch (error) {
+        saveStatus.textContent = "Materi gagal disimpan. Periksa penyimpanan browser.";
+        return;
+      }
       renderSaved(isSaved);
     });
   }
