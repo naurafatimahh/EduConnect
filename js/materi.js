@@ -150,121 +150,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Inisialisasi dinamis halaman detail-materi.html dari materi-data.js
-  function escapeHtml(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  const detailTitleEl = document.getElementById("detailTitle");
-  const completeButton = document.getElementById("completeLesson");
-  const saveButton = document.getElementById("saveLesson");
-
-  if (detailTitleEl && window.EDUCONNECT_MATERIALS_DATA) {
-    const { DEFAULT_DETAIL_MATERIAL, findMaterialById, findSubjectById } =
-      window.EDUCONNECT_MATERIALS_DATA;
-    const idParam = params.get("id");
-    const mapelParam = params.get("mapel");
-    const jenjangParam = params.get("jenjang");
-
-    const material =
-      (idParam && findMaterialById(idParam)) || DEFAULT_DETAIL_MATERIAL;
-    const subjectObj = findSubjectById(mapelParam || material.mapelId);
-    const displayJenjang = jenjangParam || material.jenjang;
-    const displayMapel = subjectObj ? subjectObj.name : material.mapel;
-    const mapelIdForLink = subjectObj ? subjectObj.id : material.mapelId;
-
-    document.title = `${material.title} | EduConnect`;
-    detailTitleEl.textContent = material.title;
-
-    const videoFrame = document.getElementById("detailVideoFrame");
-    if (videoFrame) {
-      videoFrame.setAttribute(
-        "aria-label",
-        `Pratinjau video materi ${material.title}`,
-      );
-    }
-
-    const videoTimeEl = document.getElementById("detailVideoTime");
-    if (videoTimeEl) videoTimeEl.textContent = material.videoTime;
-
-    const aboutEl = document.getElementById("detailAbout");
-    if (aboutEl) aboutEl.textContent = material.about;
-
-    const subjectEl = document.getElementById("detailSubject");
-    if (subjectEl) subjectEl.textContent = displayMapel;
-
-    const jenjangEl = document.getElementById("detailJenjang");
-    if (jenjangEl) jenjangEl.textContent = displayJenjang;
-
-    const durationEl = document.getElementById("detailDuration");
-    if (durationEl) durationEl.textContent = material.duration;
-
-    const difficultyEl = document.getElementById("detailDifficulty");
-    if (difficultyEl) difficultyEl.textContent = material.difficulty;
-
-    const teacherEl = document.getElementById("detailTeacher");
-    if (teacherEl) teacherEl.textContent = material.teacher;
-
-    const goalsEl = document.getElementById("detailGoals");
-    if (goalsEl && Array.isArray(material.goals)) {
-      goalsEl.innerHTML = material.goals
-        .map(
-          (goal) =>
-            `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span>${escapeHtml(goal)}</span></li>`,
-        )
-        .join("");
-    }
-
-    const breadcrumbEl = document.getElementById("detailBreadcrumb");
-    if (breadcrumbEl) {
-      const hasSubjectRoute = Boolean(subjectObj);
-      const backHref = hasSubjectRoute
-        ? `pertanyaan.html?jenjang=${encodeURIComponent(subjectObj.level)}&mapel=${encodeURIComponent(mapelIdForLink)}`
-        : "materi.html";
-
-      breadcrumbEl.innerHTML = `
-        <a href="${backHref}" class="breadcrumb-back" aria-label="Kembali ke daftar materi">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="19" y1="12" x2="5" y2="12"/>
-            <polyline points="12 19 5 12 12 5"/>
-          </svg>
-        </a>
-        <a href="materi.html" class="breadcrumb-link">Materi &amp; Pertanyaan</a>
-        ${
-          hasSubjectRoute
-            ? `<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
-               <a href="kategori.html?jenjang=${encodeURIComponent(subjectObj.level)}" class="breadcrumb-link">${escapeHtml(subjectObj.level)}</a>
-               ${
-                 subjectObj.isKejuruan
-                   ? `<span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
-                      <a href="kategori.html?jenjang=SMA%2FK&kejuruan=open" class="breadcrumb-link">Mata Pelajaran Kejuruan</a>`
-                   : ""
-               }
-               <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
-               <a href="${backHref}" class="breadcrumb-link">${escapeHtml(displayMapel)}</a>`
-            : ""
-        }
-        <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
-        <span class="breadcrumb-current">${escapeHtml(material.title)}</span>
-      `;
-    }
-
-    if (completeButton) {
-      completeButton.dataset.id = material.id;
-      completeButton.dataset.subject = displayMapel;
-      completeButton.dataset.level = displayJenjang;
-    }
-    if (saveButton) {
-      saveButton.dataset.id = material.id;
-    }
-  }
-
   // Handler tombol detail-materi.html (simpan & selesai)
+  const completeButton = document.getElementById("completeLesson");
   if (completeButton) {
     const key = "educonnectLearned";
     const read = () => {
@@ -302,52 +189,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  const saveButton = document.getElementById("saveLesson");
   if (saveButton) {
-    let accountId = "anonymous";
-    try {
-      accountId = localStorage.getItem("educonnectCurrentUser") || accountId;
-    } catch (error) {
-      accountId = "anonymous";
-    }
-    const saveKey = `educonnectSavedMaterials:${accountId}`;
-    const materialId = saveButton.dataset.id || "integral-tentu";
-    const saveStatus = document.createElement("span");
-    saveStatus.className = "small text-danger d-block text-center mt-2";
-    saveStatus.setAttribute("role", "status");
-    saveButton.parentElement.appendChild(saveStatus);
-    const readSaved = () => {
-      try {
-        const saved = JSON.parse(localStorage.getItem(saveKey) || "[]");
-        if (!Array.isArray(saved)) throw new Error("Invalid saved materials");
-        return saved;
-      } catch (error) {
-        saveStatus.textContent = "Daftar materi tersimpan tidak dapat dibaca.";
-        return [];
-      }
-    };
-    const renderSaved = (isSaved) => {
-      saveButton.classList.toggle("saved", isSaved);
-      saveButton.querySelector("span").textContent = isSaved
+    saveButton.addEventListener("click", () => {
+      const saved = saveButton.classList.toggle("saved");
+      saveButton.querySelector("span").textContent = saved
         ? "Materi Tersimpan"
         : "Simpan Materi";
-      saveButton.setAttribute("aria-pressed", String(isSaved));
-    };
-
-    renderSaved(readSaved().includes(materialId));
-
-    saveButton.addEventListener("click", () => {
-      let savedIds = readSaved();
-      const isSaved = !savedIds.includes(materialId);
-      savedIds = savedIds.filter((item) => item !== materialId);
-      if (isSaved) savedIds.unshift(materialId);
-      try {
-        localStorage.setItem(saveKey, JSON.stringify(savedIds));
-        saveStatus.textContent = "";
-      } catch (error) {
-        saveStatus.textContent = "Materi gagal disimpan. Periksa penyimpanan browser.";
-        return;
-      }
-      renderSaved(isSaved);
+      saveButton.setAttribute("aria-pressed", String(saved));
     });
   }
 });

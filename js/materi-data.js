@@ -76,47 +76,22 @@ window.EDUCONNECT_MATERIALS_DATA = (() => {
     isKejuruan: true,
   }));
 
-  // Materi default untuk detail-materi.html bila dibuka tanpa parameter URL
-  const DEFAULT_DETAIL_MATERIAL = {
-    id: "integral-tentu",
-    title: "Integral Tentu: Cara Menghitung dan Contohnya",
-    mapelId: "sma-matematika",
-    mapel: "Matematika",
-    jenjang: "SMA/SMK",
-    icon: "math",
-    duration: "45 menit",
-    videoTime: "0:00 / 15:32",
-    difficulty: "Menengah",
-    teacher: "Dr. Sari Dewi, M.Sc.",
-    about:
-      "Pada materi ini, kita akan mempelajari konsep integral tentu, mulai dari pengertian, rumus dasar, hingga cara menghitungnya melalui contoh soal yang mudah dipahami. Materi ini penting untuk memahami penerapan integral dalam berbagai bidang, seperti fisika, ekonomi, dan teknik.",
-    goals: [
-      "Memahami konsep integral tertentu",
-      "Menguasai rumus dan teknik perhitungannya",
-      "Mampu menyelesaikan soal berkaitan dengan integral tentu",
-    ],
-  };
-
   function makeMaterial(config) {
-    return {
-      duration: "35 menit",
-      videoTime: "0:00 / 12:40",
-      difficulty: config.jenjang === "SMP" ? "Dasar" : "Menengah",
-      teacher: "Tim Pengajar EduConnect",
-      about: `Pada materi "${config.title}", kita akan membahas konsep utama, langkah penyelesaian yang runtut, serta contoh penerapan untuk mata pelajaran ${config.mapel} jenjang ${config.jenjang}.`,
-      goals: [
-        `Memahami konsep dasar dari ${config.title}`,
-        `Mengidentifikasi langkah penyelesaian dan contoh penerapan pada ${config.mapel}`,
-        "Mampu mengerjakan latihan soal secara mandiri dengan tepat",
-      ],
-      ...config,
-    };
+    return { ...config };
   }
 
   const MATERIALS = [
     // ========================================================================
-    // SMP (7 Mapel, masing-masing 5 materi)
+    // SMP (7 Mapel, masing-masing 8 materi)
     // ========================================================================
+    makeMaterial({
+      id: "smp-mat-integral",
+      title: "Integral Tentu: Cara Menghitung dan Contohnya",
+      mapelId: "smp-matematika",
+      mapel: "Matematika",
+      jenjang: "SMP",
+      icon: "math",
+    }),
     makeMaterial({
       id: "smp-mat-1",
       title: "Persamaan Linear Satu Variabel dan Cara Penyelesaiannya",
@@ -171,6 +146,24 @@ window.EDUCONNECT_MATERIALS_DATA = (() => {
       duration: "40 menit",
       difficulty: "Menengah",
       teacher: "Budi Santoso, S.Pd.",
+    }),
+    makeMaterial({
+      id: "smp-mat-6",
+      title: "Relasi, Fungsi, dan Grafik Fungsi Linear",
+      mapelId: "smp-matematika",
+      mapel: "Matematika",
+      jenjang: "SMP",
+      icon: "math",
+      difficulty: "Menengah",
+    }),
+    makeMaterial({
+      id: "smp-mat-7",
+      title: "Peluang Sederhana: Ruang Sampel dan Peluang Empirik",
+      mapelId: "smp-matematika",
+      mapel: "Matematika",
+      jenjang: "SMP",
+      icon: "math",
+      difficulty: "Lanjutan",
     }),
 
     makeMaterial({
@@ -227,6 +220,33 @@ window.EDUCONNECT_MATERIALS_DATA = (() => {
       duration: "40 menit",
       difficulty: "Menengah",
       teacher: "Drs. Hendra Wijaya",
+    }),
+    makeMaterial({
+      id: "smp-ipa-6",
+      title: "Klasifikasi Makhluk Hidup dan Ciri-Ciri Kelompok Utama",
+      mapelId: "smp-ipa",
+      mapel: "IPA",
+      jenjang: "SMP",
+      icon: "flask",
+      difficulty: "Dasar",
+    }),
+    makeMaterial({
+      id: "smp-ipa-7",
+      title: "Ekosistem: Rantai Makanan, Jaring-Jaring, dan Aliran Energi",
+      mapelId: "smp-ipa",
+      mapel: "IPA",
+      jenjang: "SMP",
+      icon: "flask",
+      difficulty: "Menengah",
+    }),
+    makeMaterial({
+      id: "smp-ipa-8",
+      title: "Tekanan Zat Padat, Cair, dan Gas dalam Kehidupan Sehari-hari",
+      mapelId: "smp-ipa",
+      mapel: "IPA",
+      jenjang: "SMP",
+      icon: "flask",
+      difficulty: "Lanjutan",
     }),
 
     makeMaterial({
@@ -291,6 +311,33 @@ window.EDUCONNECT_MATERIALS_DATA = (() => {
       difficulty: "Menengah",
       teacher: "Teguh Santoso, S.Pd.",
     }),
+    makeMaterial({
+      id: "smp-ppkn-6",
+      title: "Bhinneka Tunggal Ika dan Sikap Menghargai Keberagaman",
+      mapelId: "smp-pancasila",
+      mapel: "Pendidikan Pancasila",
+      jenjang: "SMP",
+      icon: "pancasila",
+      difficulty: "Dasar",
+    }),
+    makeMaterial({
+      id: "smp-ppkn-7",
+      title: "Undang-Undang Dasar 1945 dan Lembaga-Lembaga Negara",
+      mapelId: "smp-pancasila",
+      mapel: "Pendidikan Pancasila",
+      jenjang: "SMP",
+      icon: "pancasila",
+      difficulty: "Menengah",
+    }),
+    makeMaterial({
+      id: "smp-ppkn-8",
+      title: "Musyawarah, Demokrasi, dan Partisipasi Warga di Lingkungan Sekolah",
+      mapelId: "smp-pancasila",
+      mapel: "Pendidikan Pancasila",
+      jenjang: "SMP",
+      icon: "pancasila",
+      difficulty: "Lanjutan",
+    }),
 
     makeMaterial({
       id: "smp-ips-1",
@@ -346,6 +393,33 @@ window.EDUCONNECT_MATERIALS_DATA = (() => {
       duration: "40 menit",
       difficulty: "Menengah",
       teacher: "Arif Budiman, S.E.",
+    }),
+    makeMaterial({
+      id: "smp-ips-6",
+      title: "Dinamika Penduduk Indonesia dan Dampaknya bagi Masyarakat",
+      mapelId: "smp-ips",
+      mapel: "IPS",
+      jenjang: "SMP",
+      icon: "globe",
+      difficulty: "Dasar",
+    }),
+    makeMaterial({
+      id: "smp-ips-7",
+      title: "Perubahan Sosial Budaya dan Pengaruhnya terhadap Kehidupan",
+      mapelId: "smp-ips",
+      mapel: "IPS",
+      jenjang: "SMP",
+      icon: "globe",
+      difficulty: "Menengah",
+    }),
+    makeMaterial({
+      id: "smp-ips-8",
+      title: "Perjuangan Mempertahankan Kemerdekaan dan Peran Tokoh Daerah",
+      mapelId: "smp-ips",
+      mapel: "IPS",
+      jenjang: "SMP",
+      icon: "globe",
+      difficulty: "Lanjutan",
     }),
 
     makeMaterial({
@@ -403,6 +477,33 @@ window.EDUCONNECT_MATERIALS_DATA = (() => {
       difficulty: "Menengah",
       teacher: "Nadia Rahman, S.Pd.",
     }),
+    makeMaterial({
+      id: "smp-eng-6",
+      title: "Comparative and Superlative Adjectives untuk Membandingkan Benda",
+      mapelId: "smp-inggris",
+      mapel: "Bahasa Inggris",
+      jenjang: "SMP",
+      icon: "eng",
+      difficulty: "Dasar",
+    }),
+    makeMaterial({
+      id: "smp-eng-7",
+      title: "Procedure Text: Imperative Sentences dan Urutan Langkah",
+      mapelId: "smp-inggris",
+      mapel: "Bahasa Inggris",
+      jenjang: "SMP",
+      icon: "eng",
+      difficulty: "Menengah",
+    }),
+    makeMaterial({
+      id: "smp-eng-8",
+      title: "Narrative Text: Orientation, Complication, dan Resolution",
+      mapelId: "smp-inggris",
+      mapel: "Bahasa Inggris",
+      jenjang: "SMP",
+      icon: "eng",
+      difficulty: "Lanjutan",
+    }),
 
     makeMaterial({
       id: "smp-inf-1",
@@ -459,6 +560,33 @@ window.EDUCONNECT_MATERIALS_DATA = (() => {
       difficulty: "Menengah",
       teacher: "Aliya Putri, S.Kom.",
     }),
+    makeMaterial({
+      id: "smp-inf-6",
+      title: "Mengolah Data dan Membuat Grafik Sederhana dengan Spreadsheet",
+      mapelId: "smp-informatika",
+      mapel: "Informatika",
+      jenjang: "SMP",
+      icon: "monitor",
+      difficulty: "Dasar",
+    }),
+    makeMaterial({
+      id: "smp-inf-7",
+      title: "Membuat Halaman Web Sederhana dengan Struktur HTML",
+      mapelId: "smp-informatika",
+      mapel: "Informatika",
+      jenjang: "SMP",
+      icon: "monitor",
+      difficulty: "Menengah",
+    }),
+    makeMaterial({
+      id: "smp-inf-8",
+      title: "Menyusun Program Berbasis Blok dengan Percabangan dan Perulangan",
+      mapelId: "smp-informatika",
+      mapel: "Informatika",
+      jenjang: "SMP",
+      icon: "monitor",
+      difficulty: "Lanjutan",
+    }),
 
     makeMaterial({
       id: "smp-ind-1",
@@ -514,6 +642,33 @@ window.EDUCONNECT_MATERIALS_DATA = (() => {
       duration: "40 menit",
       difficulty: "Menengah",
       teacher: "Putra Mahendra, M.Pd.",
+    }),
+    makeMaterial({
+      id: "smp-ind-6",
+      title: "Teks Laporan Hasil Observasi: Struktur dan Fakta Objektif",
+      mapelId: "smp-indonesia",
+      mapel: "Bahasa Indonesia",
+      jenjang: "SMP",
+      icon: "book",
+      difficulty: "Dasar",
+    }),
+    makeMaterial({
+      id: "smp-ind-7",
+      title: "Teks Berita: Unsur 5W+1H, Struktur, dan Kebahasaan",
+      mapelId: "smp-indonesia",
+      mapel: "Bahasa Indonesia",
+      jenjang: "SMP",
+      icon: "book",
+      difficulty: "Menengah",
+    }),
+    makeMaterial({
+      id: "smp-ind-8",
+      title: "Menyusun Pidato Persuasif dengan Argumen dan Ajakan yang Kuat",
+      mapelId: "smp-indonesia",
+      mapel: "Bahasa Indonesia",
+      jenjang: "SMP",
+      icon: "book",
+      difficulty: "Lanjutan",
     }),
 
     // ========================================================================
@@ -1425,9 +1580,6 @@ window.EDUCONNECT_MATERIALS_DATA = (() => {
 
   function findMaterialById(materialId) {
     if (!materialId) return null;
-    if (materialId === DEFAULT_DETAIL_MATERIAL.id) {
-      return DEFAULT_DETAIL_MATERIAL;
-    }
     return MATERIALS.find((m) => m.id === materialId) || null;
   }
 
@@ -1436,7 +1588,6 @@ window.EDUCONNECT_MATERIALS_DATA = (() => {
     SMP_SUBJECTS,
     SMAK_SUBJECTS,
     KEJURUAN_LIST,
-    DEFAULT_DETAIL_MATERIAL,
     MATERIALS,
     findSubjectById,
     findMaterialById,

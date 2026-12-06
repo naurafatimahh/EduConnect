@@ -172,9 +172,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="material-list" id="materialList">
         ${filtered
           .map((mat) => {
-            const detailUrl = `detail-materi.html?id=${encodeURIComponent(mat.id)}&jenjang=${encodeURIComponent(mat.jenjang)}&mapel=${encodeURIComponent(mat.mapelId)}`;
             return `
-              <a class="material-card" href="${detailUrl}">
+              <a class="material-card" href="detail-materi.html">
                 <span class="material-icon" aria-hidden="true">${ICONS[mat.icon] || ICONS.book}</span>
                 <span class="material-info">
                   <strong>${escapeHtml(mat.title)}</strong>
